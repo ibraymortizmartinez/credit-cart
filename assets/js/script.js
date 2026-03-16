@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Elementos de visualización
     const cardNumDisplay = document.getElementById('cardNumDisplay');
     const cardNameDisplay = document.getElementById('cardNameDisplay');
+    const cardExpiryDisplay = document.getElementById('cardExpiryDisplay'); // Variable de caducidad añadida
     const cardCvvDisplay = document.getElementById('cardCvvDisplay');
     const creditCard = document.getElementById('creditCard');
     const networkLogoDisplay = document.getElementById('networkLogoDisplay');
@@ -82,18 +83,27 @@ document.addEventListener('DOMContentLoaded', () => {
         cardNameDisplay.innerText = capitalizedName.toUpperCase() || 'EJ. JUAN PÉREZ';
     });
 
-    // 3. Mes y Año (Solo números y salto automático)
+    // 3. Mes y Año (Solo números, salto automático y sincronización)
+    const updateExpiryDisplay = () => {
+        let month = cardMonthInput.value || 'MM';
+        let year = cardYearInput.value || 'AA';
+        cardExpiryDisplay.innerText = `${month}/${year}`;
+    };
+
     cardMonthInput.addEventListener('input', (e) => {
         e.target.value = e.target.value.replace(/\D/g, '');
         if (e.target.value.length === 2) {
-            cardYearInput.focus(); // Salta al año automáticamente
+            cardYearInput.focus(); 
         }
+        updateExpiryDisplay();
     });
+
     cardYearInput.addEventListener('input', (e) => {
         e.target.value = e.target.value.replace(/\D/g, '');
         if (e.target.value.length === 2) {
-            cardCvvInput.focus(); // Salta al CVV
+            cardCvvInput.focus(); 
         }
+        updateExpiryDisplay();
     });
 
     // 4. CVV: Ocultar y sincronizar
