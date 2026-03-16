@@ -1,103 +1,92 @@
-/* Variables & General Styles */
 :root {
-    --bg-dark: #0f0f0f;
-    --bg-accent: #1a1a1a;
     --primary-gold: #bf953f; 
-    --primary-gold-light: #fcf6ba; 
-    --gold-medium: #b38728;
-    --gold-dark: #aa771c;
-    
     --gold-gradient: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-    
-    --glass-bg: rgba(25, 25, 25, 0.85);
-    --glass-border: rgba(191, 149, 63, 0.25); 
+    --glass-bg: rgba(20, 20, 20, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1); 
     --glass-blur: blur(25px);
 }
 
+/* Transiciones de Fondo Fluidas */
 body {
     margin: 0;
-    padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: radial-gradient(circle at 50% 0%, var(--bg-accent) 0%, var(--bg-dark) 80%);
-    background-attachment: fixed;
     color: #e0e0e0;
+    transition: background 1s ease-in-out;
+    background-attachment: fixed !important;
 }
+
+.bg-theme-default { background: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 100%); }
+.bg-theme-visa { background: radial-gradient(circle at 50% 0%, #1c3b72 0%, #060b19 100%); }
+.bg-theme-mastercard { background: radial-gradient(circle at 50% 0%, #3a1c1c 0%, #0a0202 100%); }
+.bg-theme-amex { background: radial-gradient(circle at 50% 0%, #004d40 0%, #00120f 100%); }
 
 .text-gold { color: var(--primary-gold); }
 .bg-gold { background: var(--gold-gradient); }
-.brand-text { font-size: 1.5rem; letter-spacing: 1px; }
 
-/* Glassmorphism General */
-.glass-nav {
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(191, 149, 63, 0.1);
-}
-
+/* Glassmorphism Forms */
+.glass-nav { border-bottom: 1px solid var(--glass-border); }
 .glass-form {
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
 }
 
-.form-glare {
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom right, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 100%);
-    transform: rotate(30deg);
-    pointer-events: none;
-}
-
-/* Form Inputs */
-.custom-input {
-    background: rgba(0, 0, 0, 0.6);
-    border: 1px solid rgba(191, 149, 63, 0.15);
-    color: #e0e0e0 !important;
-    border-radius: 8px;
-    padding: 10px 15px;
+/* --- Floating Labels (El Toque Apple) --- */
+.floating-group { position: relative; }
+.floating-group .custom-input {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff !important;
+    border-radius: 10px;
+    padding: 22px 15px 10px 15px; /* Espacio para el label */
+    height: 58px;
+    font-size: 1rem;
     transition: all 0.3s ease;
 }
-.custom-input:focus {
-    background: rgba(0, 0, 0, 0.8);
-    border-color: var(--primary-gold);
-    box-shadow: 0 0 10px rgba(191, 149, 63, 0.3);
+.floating-group label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    pointer-events: none;
+    transition: 0.2s ease all;
 }
-.custom-input::placeholder { color: rgba(255, 255, 255, 0.2); }
+/* Magia del flotado: Cuando hay foco o el placeholder NO se muestra */
+.floating-group .custom-input:focus ~ label,
+.floating-group .custom-input:not(:placeholder-shown) ~ label {
+    top: 16px;
+    font-size: 0.75rem;
+    color: var(--primary-gold);
+}
+.floating-group .custom-input:focus {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 15px rgba(191, 149, 63, 0.2);
+    outline: none;
+}
 
-.form-group-with-icons { position: relative; }
-.form-card-icon { position: absolute; right: 15px; top: 38px; font-size: 1.2rem; }
-.validation-icon { position: absolute; right: 45px; top: 38px; font-size: 1.1rem; }
+.validation-icon { position: absolute; right: 15px; top: 18px; font-size: 1.2rem; }
+.cvv-tooltip { position: absolute; right: 15px; top: 22px; color: rgba(255,255,255,0.4); cursor: pointer; }
 
-/* Botón */
+/* Botón Animado */
 .custom-btn {
     background: var(--gold-gradient);
     border: none;
-    border-radius: 8px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    font-size: 1.1rem;
-    font-weight: 800 !important;
-    color: #111 !important;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    border-radius: 10px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-.custom-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(191, 149, 63, 0.5);
-}
+.custom-btn:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(191, 149, 63, 0.4); }
+.btn-success-animated { background: #2ecc71 !important; color: white !important; transform: scale(1.05); }
 
-.security-logos-section small { font-size: 0.75rem; }
-
-/* --- 3D Card Animation --- */
-.perspective-container { perspective: 1000px; z-index: 10; }
+/* --- 3D Card & Parallax --- */
+.perspective-container { perspective: 1500px; z-index: 10; }
+.parallax-wrapper { transition: transform 0.1s ease-out; transform-style: preserve-3d; width: 380px; height: 240px; }
 
 .credit-card-inner {
-    width: 380px;
-    height: 240px;
+    width: 100%; height: 100%;
     position: relative;
     transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     transform-style: preserve-3d;
@@ -105,98 +94,55 @@ body {
 .credit-card-inner.is-flipped { transform: rotateY(180deg); }
 
 .glass-card {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    border-radius: 15px;
-    transition: background 0.6s ease, border 0.6s ease, box-shadow 0.6s ease;
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; border-radius: 16px; overflow: hidden;
+    transition: background 0.6s ease, border 0.6s ease;
 }
 .card-front { transform: rotateY(0deg); }
 .card-back { transform: rotateY(180deg); }
 
-.chip {
-    width: 50px;
-    height: 38px;
-    border-radius: 6px;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.6s ease;
-}
-.chip::after {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 70%; height: 70%;
-    border: 1px solid rgba(0,0,0,0.3);
-    border-radius: 3px;
+/* Efecto Holográfico (Glare) */
+.glare {
+    position: absolute; top: 0; left: 0; width: 200%; height: 200%;
+    background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.4) 25%, transparent 30%);
+    mix-blend-mode: overlay; opacity: 0; pointer-events: none; z-index: 5;
+    transition: opacity 0.3s ease; transform: translate(-50%, -50%);
 }
 
-/* Tipografía de la tarjeta */
-.card-text-dynamic {
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none;
-    font-weight: bold;
-    transition: background 0.6s ease;
-}
-.tracking-widest { letter-spacing: 4px; font-family: 'Courier New', Courier, monospace; font-size: 1.4rem; }
-.card-label-dynamic { font-size: 0.65rem; letter-spacing: 1px; transition: color 0.6s ease; }
-.card-holder-name-visual { font-size: 0.85rem; }
+.chip { width: 45px; height: 35px; border-radius: 6px; position: relative; z-index: 2;}
+.chip::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70%; height: 70%; border: 1px solid rgba(0,0,0,0.3); border-radius: 3px; }
+
+/* Tipografía Tarjeta */
+.card-text-dynamic { -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold; position: relative; z-index: 2;}
+.tracking-widest { letter-spacing: 3px; font-family: 'Courier New', Courier, monospace; font-size: 1.4rem; }
+.card-label-dynamic { font-size: 0.65rem; letter-spacing: 1px; }
+.name-transition { transition: font-size 0.3s ease; } /* Para auto-ajustar nombres largos */
+
+/* AMEX CVV Frontal */
+.amex-cvv-front { position: absolute; right: 25px; top: 60px; font-size: 0.9rem; letter-spacing: 2px; color: #fff; display: none; z-index: 2; }
+
 .stripe { width: 100%; height: 45px; background: #0b0b0b; }
 .bg-white-50 { background: rgba(255,255,255,0.85); }
 
-/* =========================================
-   TEMAS DINÁMICOS PARA LA TARJETA
-   ========================================= */
-
-/* 1. TEMA POR DEFECTO (Negro y Oro) */
-.theme-default .glass-card {
-    background: linear-gradient(135deg, #2b2b2b 0%, #111111 100%);
-    border: 1px solid rgba(191, 149, 63, 0.4);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(255,255,255,0.02);
-}
+/* Temas de Tarjeta */
+.theme-default .glass-card { background: linear-gradient(135deg, #2b2b2b, #111111); border: 1px solid rgba(191, 149, 63, 0.4); box-shadow: 0 15px 35px rgba(0,0,0,0.8); }
 .theme-default .card-text-dynamic { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .theme-default .chip { background: var(--gold-gradient); }
-.theme-default .card-label-dynamic { color: #a0a0a0; }
 
-/* 2. TEMA VISA (Azul Zafiro) */
-.theme-visa .glass-card {
-    background: linear-gradient(135deg, #0a1128 0%, #1c3b72 100%);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 15px 35px rgba(10, 17, 40, 0.9);
-}
-.theme-visa .card-text-dynamic { background: linear-gradient(90deg, #ffffff, #e0e0e0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.theme-visa .glass-card { background: linear-gradient(135deg, #0a1128, #1c3b72); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 15px 35px rgba(10,17,40,0.8); }
+.theme-visa .card-text-dynamic { background: linear-gradient(90deg, #fff, #e0e0e0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .theme-visa .chip { background: linear-gradient(135deg, #d4d4d4, #f5f5f5); }
-.theme-visa .card-label-dynamic { color: #b0c4de; }
 
-/* 3. TEMA MASTERCARD (Gris Carbón / Rojo Oscuro) */
-.theme-mastercard .glass-card {
-    background: linear-gradient(135deg, #2a0a0a 0%, #1a1a1a 50%, #2b1700 100%);
-    border: 1px solid rgba(255, 153, 0, 0.3);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
-}
+.theme-mastercard .glass-card { background: linear-gradient(135deg, #2a0a0a, #2b1700); border: 1px solid rgba(255,153,0,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.8); }
 .theme-mastercard .card-text-dynamic { background: linear-gradient(90deg, #ffb347, #ffcc33); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .theme-mastercard .chip { background: linear-gradient(135deg, #ffb347, #ffcc33); }
-.theme-mastercard .card-label-dynamic { color: #888; }
 
-/* 4. TEMA AMERICAN EXPRESS (Verde/Cian Oscuro) */
-.theme-amex .glass-card {
-    background: linear-gradient(135deg, #001f24 0%, #004d40 100%);
-    border: 1px solid rgba(0, 191, 165, 0.3);
-    box-shadow: 0 15px 35px rgba(0, 31, 36, 0.9);
-}
-.theme-amex .card-text-dynamic { background: linear-gradient(90deg, #b2dfdb, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.theme-amex .chip { background: linear-gradient(135deg, #b2dfdb, #ffffff); }
-.theme-amex .card-label-dynamic { color: #80cbc4; }
-
-
-/* Footer */
-.footer { border-top: 1px solid rgba(191, 149, 63, 0.1); background-color: rgba(0,0,0,0.4); }
-.footer a:hover { color: var(--primary-gold-light) !important; }
+.theme-amex .glass-card { background: linear-gradient(135deg, #001f24, #004d40); border: 1px solid rgba(0,191,165,0.3); box-shadow: 0 15px 35px rgba(0,31,36,0.8); }
+.theme-amex .card-text-dynamic { background: linear-gradient(90deg, #b2dfdb, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.theme-amex .chip { background: linear-gradient(135deg, #b2dfdb, #fff); }
 
 @media (max-width: 768px) {
-    .credit-card-inner { width: 320px; height: 200px; }
-    .tracking-widest { font-size: 1.2rem; }
+    .parallax-wrapper { width: 320px; height: 200px; }
+    .tracking-widest { font-size: 1.15rem; }
+    .amex-cvv-front { top: 45px; }
 }

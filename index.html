@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Serie Oro Premium Credit Card - Lujo y Seguridad</title>
+    <title>Enterprise Premium Checkout</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="bg-theme-default">
 
-    <nav class="navbar navbar-expand-lg glass-nav text-white pt-3 pb-3">
+    <nav class="navbar navbar-expand-lg glass-nav text-white pt-3 pb-3 mb-4">
         <div class="container">
             <a class="navbar-brand text-white fw-bold brand-text" href="#">
-                <span class="text-gold">&lt;/&gt;</span> devsQUE Pay <span class="badge bg-gold text-dark ms-2 fw-normal">Serie Oro Premium</span>
+                <span class="text-gold">&lt;/&gt;</span> devsQUE Pay <span class="badge bg-gold text-dark ms-2 fw-normal">Nivel Dios 🚀</span>
             </a>
         </div>
     </nav>
@@ -21,37 +21,48 @@
     <main class="container d-flex align-items-center justify-content-center min-vh-100 py-4">
         <div class="row w-100 justify-content-center align-items-center">
             
-            <div class="col-lg-5 col-md-12 mb-5 mb-lg-0 d-flex justify-content-center perspective-container">
-                <div class="credit-card-inner theme-default" id="creditCard">
-                    <div class="card-front glass-card p-4 d-flex flex-column justify-content-between">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="chip"></div>
-                        </div>
-                        <div class="mt-4">
-                            <h3 id="cardNumDisplay" class="card-text-dynamic tracking-widest mb-0">#### #### #### ####</h3>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-end mt-2">
-                            <div class="d-flex gap-4">
-                                <div>
-                                    <small class="text-uppercase card-label-dynamic">TITULAR</small>
-                                    <p id="cardNameDisplay" class="mb-0 fw-bold card-text-dynamic text-uppercase card-holder-name-visual text-truncate" style="max-width: 160px;">EJ. JUAN PÉREZ</p>
+            <div class="col-lg-5 col-md-12 mb-5 mb-lg-0 d-flex justify-content-center perspective-container" id="parallaxContainer">
+                <div class="parallax-wrapper" id="parallaxWrapper">
+                    <div class="credit-card-inner theme-default" id="creditCard">
+                        <div class="glare" id="glareEffect"></div>
+                        
+                        <div class="card-front glass-card p-4 d-flex flex-column justify-content-between">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="chip"></div>
+                                <i class="fa-solid fa-wifi fa-rotate-90 text-white-50 fs-4"></i>
+                            </div>
+                            <div id="amexFrontCvv" class="amex-cvv-front fw-bold"></div>
+                            
+                            <div class="mt-3">
+                                <h3 id="cardNumDisplay" class="card-text-dynamic tracking-widest mb-0">•••• •••• •••• ••••</h3>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <div class="d-flex gap-4 w-75">
+                                    <div class="w-75">
+                                        <small class="text-uppercase card-label-dynamic">TITULAR</small>
+                                        <p id="cardNameDisplay" class="mb-0 fw-bold card-text-dynamic text-uppercase text-truncate name-transition">JUAN PÉREZ</p>
+                                    </div>
+                                    <div>
+                                        <small class="text-uppercase card-label-dynamic">CADUCA</small>
+                                        <p id="cardExpiryDisplay" class="mb-0 fw-bold card-text-dynamic">MM/YY</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <small class="text-uppercase card-label-dynamic">CADUCA</small>
-                                    <p id="cardExpiryDisplay" class="mb-0 fw-bold card-text-dynamic card-holder-name-visual">MM/AA</p>
+                                <div class="text-end">
+                                    <div id="networkLogoDisplay" class="network-logo-visual fs-4 card-text-dynamic fw-bold">
+                                        <i class="fa-brands fa-cc-visa"></i>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="text-end">
-                                <div id="networkLogoDisplay" class="network-logo-visual fs-5 card-text-dynamic fw-bold">VISA</div>
-                            </div>
                         </div>
-                    </div>
-                    <div class="card-back glass-card d-flex flex-column">
-                        <div class="stripe mt-4"></div>
-                        <div class="p-4 d-flex flex-column align-items-end mt-2">
-                            <small class="text-uppercase card-label-dynamic">CVV</small>
-                            <div class="cvv-display w-100 bg-white-50 text-dark text-end px-3 py-2 rounded">
-                                <span id="cardCvvDisplay" class="fw-bold">***</span>
+                        
+                        <div class="card-back glass-card d-flex flex-column">
+                            <div class="stripe mt-4"></div>
+                            <div class="p-4 d-flex flex-column align-items-end mt-2">
+                                <small class="text-uppercase card-label-dynamic">CVV</small>
+                                <div class="cvv-display w-100 bg-white-50 text-dark text-end px-3 py-2 rounded">
+                                    <span id="cardCvvDisplay" class="fw-bold">•••</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -60,81 +71,42 @@
 
             <div class="col-lg-5 col-md-12">
                 <div class="glass-form p-4 p-md-5 rounded-4 position-relative overflow-hidden">
-                    <div class="form-glare"></div>
-                    
                     <h4 class="text-white mb-4 fw-bold">Detalles de Pago</h4>
+                    
                     <form id="paymentForm">
-                        <div class="mb-3 position-relative form-group-with-icons">
-                            <label class="form-label text-white-50 d-flex justify-content-between">
-                                Número de Tarjeta <i class="fa-regular fa-credit-card"></i>
-                            </label>
-                            <input type="text" class="form-control custom-input" id="cardNumber" maxlength="19" placeholder="1234 5678 9101 1121">
-                            <span class="form-card-icon text-gold" id="formCardIcon"></span>
+                        <div class="floating-group mb-3 position-relative">
+                            <input type="tel" class="form-control custom-input" id="cardNumber" autocomplete="cc-number" maxlength="19" placeholder=" ">
+                            <label for="cardNumber">Número de Tarjeta</label>
                             <span class="validation-icon" id="cardNumberValidationIcon"></span>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label text-white-50 d-flex justify-content-between">
-                                Titular de Tarjeta <i class="fa-regular fa-user"></i>
-                            </label>
-                            <input type="text" class="form-control custom-input" id="cardName" placeholder="ej. Juan Pérez">
+                        
+                        <div class="floating-group mb-3 position-relative">
+                            <input type="text" class="form-control custom-input" id="cardName" autocomplete="cc-name" placeholder=" " spellcheck="false">
+                            <label for="cardName">Titular de Tarjeta</label>
                         </div>
+                        
                         <div class="row">
-                            <div class="col-6 mb-3">
-                                <label class="form-label text-white-50 d-flex justify-content-between">
-                                    Fecha de Caducidad <i class="fa-regular fa-calendar"></i>
-                                </label>
-                                <div class="d-flex gap-2">
-                                    <input type="text" class="form-control custom-input text-center" id="cardMonth" maxlength="2" placeholder="MM">
-                                    <input type="text" class="form-control custom-input text-center" id="cardYear" maxlength="2" placeholder="AA">
-                                </div>
+                            <div class="col-6 mb-3 floating-group position-relative">
+                                <input type="tel" class="form-control custom-input" id="cardExpiry" autocomplete="cc-exp" maxlength="5" placeholder=" ">
+                                <label for="cardExpiry">Caducidad (MM/YY)</label>
                             </div>
-                            <div class="col-6 mb-3 position-relative form-group-with-icons">
-                                <label class="form-label text-white-50 d-flex justify-content-between" title="Código de 3 dígitos en el reverso de su tarjeta">
-                                    CVV <i class="fa-solid fa-circle-question" style="cursor: pointer;"></i>
-                                </label>
-                                <input type="password" class="form-control custom-input" id="cardCvv" maxlength="4" placeholder="123">
+                            
+                            <div class="col-6 mb-3 floating-group position-relative">
+                                <input type="password" class="form-control custom-input" id="cardCvv" autocomplete="cc-csc" maxlength="4" placeholder=" ">
+                                <label for="cardCvv">CVV</label>
+                                <i class="fa-solid fa-circle-question cvv-tooltip" title="Código de seguridad trasero (o frontal en Amex)"></i>
                             </div>
                         </div>
-                        <button type="button" class="btn w-100 mt-4 py-2 custom-btn fw-bold text-dark" id="payButton">Pagar Ahora</button>
+                        
+                        <button type="button" class="btn w-100 mt-4 py-3 custom-btn fw-bold text-dark d-flex justify-content-center align-items-center gap-2" id="payButton">
+                            <span>Pagar Ahora</span> <i class="fa-solid fa-lock"></i>
+                        </button>
                     </form>
-
-                    <div class="security-logos-section text-center mt-3">
-                        <small class="text-white-50">Transacción Segura</small>
-                        <div class="d-flex justify-content-center gap-3 mt-2">
-                            <i class="fa-solid fa-lock text-gold fs-4"></i>
-                            <i class="fa-solid fa-shield-halved text-gold fs-4"></i>
-                            <span class="text-gold fw-bold">PCI DSS</span>
-                        </div>
-                    </div>
                 </div>
             </div>
 
         </div>
     </main>
-
-    <footer class="footer mt-auto py-4">
-        <div class="container text-center text-white-50">
-            <div class="row">
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <h5 class="text-gold">Enlaces Legales</h5>
-                    <a href="#" class="text-white-50 d-block text-decoration-none">Términos y Condiciones</a>
-                    <a href="#" class="text-white-50 d-block text-decoration-none">Política de Privacidad</a>
-                </div>
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <h5 class="text-gold">Seguridad Garantizada</h5>
-                    <div class="d-flex justify-content-center gap-3 mt-2 text-white">
-                        <i class="fa-brands fa-cc-visa fs-3"></i>
-                        <i class="fa-brands fa-cc-mastercard fs-3"></i>
-                        <i class="fa-solid fa-shield-halved fs-3"></i>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <small>Desarrollado por devsQUE Pay © 2026<br>
-                        Lujo Premium Serie Oro | Edición Limitada</small>
-                </div>
-            </div>
-        </div>
-    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/script.js"></script>
