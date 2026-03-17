@@ -43,7 +43,20 @@ main {
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
     z-index: 1000;
 }
-.logo-icon { width: 36px; height: 36px; transition: transform 0.3s ease; }
+
+.title-icon {
+  width: 30px; /* Ajusta este valor si la quieres más grande o más pequeña (ej. 40px) */
+  height: 30px; /* Debe ser igual al width para mantener la proporción cuadrada */
+  object-fit: contain; /* Asegura que la imagen no se deforme */
+  vertical-align: middle; 
+  margin-right: 5px; 
+}
+
+/* Opcional: Un pequeño efecto para que el icono también sea interactivo al hacer hover */
+.navbar-brand:hover .title-icon {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
 .brand-hover:hover .logo-icon { transform: rotate(15deg) scale(1.1); }
 .shadow-gold { box-shadow: 0 0 10px rgba(191, 149, 63, 0.4); }
 
