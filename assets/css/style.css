@@ -162,3 +162,17 @@ main {
     .hide-on-print, nav { display: none !important; }
     .print-only-receipt { display: block; padding: 40px; font-family: Arial, sans-serif; }
 }
+
+/* --- Ocultar flechas del campo de número (Monto a pagar) --- */
+
+/* Para Chrome, Safari, Edge y Opera */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Para Firefox */
+input[type="number"] {
+    -moz-appearance: textfield;
+}

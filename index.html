@@ -91,6 +91,12 @@
                 <div class="glass-form p-4 p-md-5 rounded-4 transition-all" id="checkoutFormContainer">
                     
                     <form id="paymentForm">
+
+                        <div class="floating-group mb-4 position-relative">
+                            <input type="number" class="form-control custom-input req-field fs-5 fw-bold text-gold" id="customAmount" placeholder=" " value="1999.00" min="1" step="0.01">
+                            <label for="customAmount">Monto a pagar</label>
+                            <i class="fa-solid fa-money-bill-wave position-absolute top-50 end-0 translate-middle-y me-3 text-secondary"></i>
+                        </div>
                         <div class="floating-group mb-3 position-relative">
                             <input type="tel" class="form-control custom-input req-field" id="cardNumber" autocomplete="cc-number" maxlength="19" placeholder=" ">
                             <label for="cardNumber">Número de Tarjeta</label>

@@ -320,4 +320,61 @@ document.addEventListener('DOMContentLoaded', () => {
             currencySelects.forEach(link => link.classList.remove('active'));
             this.classList.add('active');
         });
+
+
+        // --- Monto Dinámico y Selector de Moneda ---
+    const customAmountInput = document.getElementById('customAmount');
+    const currencySelects = document.querySelectorAll('.currency-select');
+    const currentCurrencySpan = document.getElementById('currentCurrency');
+    const currencyMenuBtn = document.getElementById('currencyMenu');
+    const currentFlagImg = currencyMenuBtn.querySelector('img'); 
+    const btnPriceText = document.getElementById('btnPriceText');
+
+    // Función para actualizar el texto del botón
+    function updatePayButton() {
+        if (!btnPriceText) return;
+        
+        // Obtenemos el valor del input, si está vacío ponemos 0
+        let amount = customAmountInput.value || 0;
+        let currencyCode = currentCurrencySpan.innerText;
+        
+        // Le damos formato con comas y decimales (ej: 1,999.00)
+        let formattedAmount = Number(amount).toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        // Actualizamos el botón gigante
+        btnPriceText.innerText = `Pagar $${formattedAmount} ${currencyCode}`;
+    }
+
+    // 1. Escuchar cada vez que el usuario escribe un número
+    if (customAmountInput) {
+        customAmountInput.addEventListener('input', updatePayButton);
+    }
+
+    // 2. Escuchar cuando el usuario cambia de moneda (USD, EUR, MXN)
+    currencySelects.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault(); 
+
+            const currencyCode = this.getAttribute('data-curr');
+            const flagCode = this.getAttribute('data-flag');
+
+            // Cambiamos la barra de navegación
+            currentCurrencySpan.innerText = currencyCode;
+            currentFlagImg.src = `https://flagcdn.com/w20/${flagCode}.png`;
+            currentFlagImg.alt = currencyCode;
+
+            // Movemos la clase 'active'
+            currencySelects.forEach(link => link.classList.remove('active'));
+            this.classList.add('active');
+
+            // Llamamos a la función para que actualice el botón con la nueva moneda
+            updatePayButton();
+        });
+    });
+
+    // Ejecutar una vez al inicio para que el formato empiece correcto
+    updatePayButton();
     });
