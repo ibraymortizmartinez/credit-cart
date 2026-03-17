@@ -272,6 +272,41 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2000);
     });
 
+    // --- Llenar datos dinámicos del Ticket ---
+
+// 1. Obtener Monto y Moneda (Asegúrate de tomarlo de tu input customAmount)
+let amountInput = document.getElementById('customAmount') ? document.getElementById('customAmount').value : 1999.00;
+let amount = parseFloat(amountInput) || 0;
+let currency = document.getElementById('currentCurrency') ? document.getElementById('currentCurrency').innerText : 'MXN';
+
+// 2. Desglose Matemático (Asumiendo 16% de IVA)
+let subtotal = amount / 1.16;
+let tax = amount - subtotal;
+
+// Función para formatear dinero (Ej: $1,999.00 MXN)
+const formatMoney = (num) => '$' + num.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + currency;
+
+document.getElementById('printSubtotal').innerText = formatMoney(subtotal);
+document.getElementById('printTax').innerText = formatMoney(tax);
+document.getElementById('printAmount').innerText = formatMoney(amount);
+
+// 3. Fecha y Hora Exacta
+let today = new Date();
+let dateStr = today.toLocaleDateString('es-MX'); // Formato DD/MM/AAAA
+let timeStr = today.toLocaleTimeString('es-MX', {hour: '2-digit', minute:'2-digit'});
+document.getElementById('printDateTime').innerText = `${dateStr} ${timeStr}`;
+
+// 4. ID de Transacción Aleatorio
+let randomTxn = Math.floor(100000 + Math.random() * 900000); // Ej: 482910
+document.getElementById('printTxn').innerText = randomTxn + 'A';
+
+// 5. Generar QR Dinámico 100% Real
+// Codificamos los datos para que al escanear muestre los detalles del cobro
+let qrData = `devsQUE_Pay|TXN:${randomTxn}A|Total:${amount}|Moneda:${currency}`;
+let qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}`;
+document.getElementById('printQR').src = qrUrl;
+
+
     // --- 10. Botón Descargar PDF ---
     if(downloadPdfBtn) {
         downloadPdfBtn.addEventListener('click', () => {

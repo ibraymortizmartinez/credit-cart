@@ -176,3 +176,85 @@ input[type="number"]::-webkit-inner-spin-button {
 input[type="number"] {
     -moz-appearance: textfield;
 }
+
+/* --- Eliminar el reflejo brillante (glare) de la tarjeta --- */
+
+.glare {
+    display: none !important; /* Oculta el elemento del reflejo por completo */
+    opacity: 0 !important;      /* Asegura que sea invisible, por si acaso */
+    pointer-events: none;      /* Evita que interfiera con los clics en la tarjeta */
+}
+
+/* --- Estilos del Ticket Nivel Dios --- */
+.receipt-card {
+    max-width: 400px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    padding: 40px 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    font-family: 'Courier New', Courier, monospace; /* Tipografía estilo ticket de caja */
+    
+    /* Borde dentado (arriba y abajo) */
+    background-image: 
+        radial-gradient(circle at 10px 0, transparent 10px, #ffffff 11px), 
+        radial-gradient(circle at 10px 100%, transparent 10px, #ffffff 11px);
+    background-size: 20px 100%;
+    background-position: top center, bottom center;
+    background-repeat: repeat-x;
+}
+
+.receipt-header, .receipt-qr-section, .receipt-footer {
+    text-align: center;
+}
+
+.receipt-divider {
+    border: 0;
+    border-top: 2px dashed #ccc;
+    margin: 20px 0;
+}
+
+/* Alineación Izquierda / Derecha */
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.receipt-row span:first-child {
+    font-weight: bold;
+    color: #444;
+}
+
+.receipt-row span:last-child {
+    text-align: right;
+    color: #111;
+}
+
+/* Estilos del QR y Footer */
+.receipt-qr-section img {
+    width: 120px;
+    height: 120px;
+    margin-top: 10px;
+    border: 3px solid #eee;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.receipt-qr-section p {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 8px;
+}
+
+.receipt-footer p {
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+.support-text {
+    margin-top: 15px;
+    font-family: 'Inter', sans-serif; /* Regresamos a fuente moderna para el email */
+}

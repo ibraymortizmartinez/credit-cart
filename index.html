@@ -168,18 +168,66 @@
         </div>
     </div>
 
-    <div class="print-only-receipt text-dark" id="printSection">
-        <h1 style="text-align: center; color: #bf953f;">devsQUE Pay</h1>
-        <h2 style="text-align: center;">Comprobante de Pago</h2>
-        <hr>
-        <p><strong>Estado:</strong> APROBADO</p>
-        <p><strong>Monto:</strong> <span id="printAmount"></span></p>
-        <p><strong>Tarjeta:</strong> <span id="printCard"></span></p>
-        <p><strong>Titular:</strong> <span id="printName"></span></p>
-        <p><strong>ID Transacción:</strong> TXN-847291A</p>
-        <hr>
-        <p style="text-align: center; font-size: 12px; color: #555;">Gracias por su compra. Transacción asegurada por devsQUE Pay.</p>
+    <div class="print-only-receipt text-dark receipt-card" id="printSection">
+    <div class="receipt-header">
+        <h1 style="color: #bf953f; font-weight: 800; margin-bottom: 5px;">devsQUE Pay</h1>
+        <p style="text-transform: uppercase; letter-spacing: 2px; color: #777; font-size: 0.85rem;">Comprobante de Pago</p>
     </div>
+
+    <hr class="receipt-divider">
+
+    <div class="receipt-details">
+        <div class="receipt-row">
+            <span>Estado:</span>
+            <span class="text-success fw-bold">APROBADO</span>
+        </div>
+        <div class="receipt-row">
+            <span>Fecha y Hora:</span>
+            <span id="printDateTime">--/--/---- --:--</span>
+        </div>
+        <div class="receipt-row">
+            <span>Tarjeta:</span>
+            <span id="printCard">•••• ----</span>
+        </div>
+        <div class="receipt-row">
+            <span>Titular:</span>
+            <span id="printName">----</span>
+        </div>
+        <div class="receipt-row">
+            <span>ID Transacción:</span>
+            <span class="text-muted">TXN-<span id="printTxn">847291A</span></span>
+        </div>
+    </div>
+
+    <hr class="receipt-divider">
+
+    <div class="receipt-details">
+        <div class="receipt-row" style="color: #666; font-size: 0.95rem;">
+            <span>Subtotal:</span>
+            <span id="printSubtotal">$0.00</span>
+        </div>
+        <div class="receipt-row" style="color: #666; font-size: 0.95rem;">
+            <span>IVA (16%):</span>
+            <span id="printTax">$0.00</span>
+        </div>
+        <div class="receipt-row mt-2">
+            <span class="fw-bold text-dark fs-5">TOTAL PAGADO:</span>
+            <span class="fw-bold text-dark fs-4" id="printAmount" style="color: #bf953f !important;">$0.00</span>
+        </div>
+    </div>
+
+    <hr class="receipt-divider">
+
+    <div class="receipt-qr-section">
+        <img id="printQR" src="" alt="Código QR de validación">
+        <p>Escanea para verificar validez</p>
+    </div>
+
+    <div class="receipt-footer">
+        <p>Gracias por su compra.<br>Transacción asegurada por <strong>devsQUE Pay</strong>.</p>
+        <p class="support-text">¿Dudas con tu cargo? Contacta a:<br><strong>soporte@devsque.com</strong></p>
+    </div>
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/script.js"></script>
