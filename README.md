@@ -60,12 +60,14 @@ El proyecto fue construido utilizando tecnologías estándar de la web, sin depe
 
 ---
 
-## 🚀 Instalación y Uso
-
-Este es un proyecto puramente Frontend (del lado del cliente), por lo que no requiere instalación de dependencias en Node.js ni configuración de bases de datos.
-
-**Instrucciones:**
-
-1. Clona el repositorio en tu máquina local:
-   ```bash
-   git clone [https://github.com/TU_USUARIO/obsidian-pay.git](https://github.com/TU_USUARIO/obsidian-pay.git)
+## Estructura
+📦 obsidian-pay
+ ┣ 📂 assets
+ ┃ ┣ 📂 css
+ ┃ ┃ ┗ 📜 style.css      # Estilos personalizados e overrides de Bootstrap
+ ┃ ┣ 📂 img
+ ┃ ┃ ┗ 📜 dolar.png      # Recursos gráficos
+ ┃ ┗ 📂 js
+ ┃   ┗ 📜 script.js      # Lógica interactiva del checkout
+ ┣ 📜 index.html         # Maquetación principal
+ ┗ 📜 README.md          # Documentación del proyecto
