@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 3. Detección Dinámica de Tarjeta ---
     const detectCardType = (number) => {
-        let visualLogo = '<i class="fa-brands fa-cc-visa fa-xl"></i>'; // Fallback
+        let visualLogo = '<i class="fa-brands fa-cc-visa fa-xl"></i>'; 
         let themeClass = 'theme-default'; 
         let bodyTheme = 'bg-theme-default';
 
@@ -71,11 +71,10 @@ document.addEventListener('DOMContentLoaded', () => {
         networkLogoDisplay.innerHTML = visualLogo;
     };
 
-    // --- 4. Inputs: Número de Tarjeta (CORREGIDO) ---
+    // --- 4. Inputs: Número de Tarjeta ---
     cardNumberInput.addEventListener('paste', (e) => {
         e.preventDefault();
         let pasteData = (e.clipboardData || window.clipboardData).getData('text');
-        // Limpiamos todo menos números y disparamos el evento input para que se formatee
         cardNumberInput.value = pasteData.replace(/\D/g, '');
         cardNumberInput.dispatchEvent(new Event('input'));
     });
@@ -83,26 +82,21 @@ document.addEventListener('DOMContentLoaded', () => {
     cardNumberInput.addEventListener('input', (e) => {
         let val = e.target.value.replace(/\D/g, ''); 
         
-        // 1. Detectamos primero para saber si es Amex (15 dígitos) o normal (16 dígitos)
         detectCardType(val);
-
-        // 2. Bloqueamos matemáticamente que el usuario escriba más del límite
         const maxLength = isAmex ? 15 : 16;
         val = val.substring(0, maxLength);
 
-        // 3. Formateamos el texto DENTRO del input de texto
         let formattedStr = '';
         if (isAmex) {
             let p1 = val.substring(0, 4);
             let p2 = val.substring(4, 10);
             let p3 = val.substring(10, 15);
-            formattedStr = [p1, p2, p3].filter(Boolean).join(' '); // Formato 4-6-5
+            formattedStr = [p1, p2, p3].filter(Boolean).join(' '); 
         } else {
-            formattedStr = val.match(/.{1,4}/g)?.join(' ') || ''; // Formato 4-4-4-4
+            formattedStr = val.match(/.{1,4}/g)?.join(' ') || ''; 
         }
         e.target.value = formattedStr; 
         
-        // 4. Formateamos los puntos en la tarjeta 3D visual
         let displayStr = '';
         if (isAmex) {
             let padded = val.padEnd(15, '•');
@@ -113,17 +107,16 @@ document.addEventListener('DOMContentLoaded', () => {
             cardNumDisplay.innerText = val.length > 0 ? displayStr : '•••• •••• •••• ••••';
         }
 
-        // 5. Validamos si ya terminó de escribir
         if (val.length === maxLength) {
             vibrate(30);
             if (isValidLuhn(val)) {
                 cardNumberValidationIcon.innerHTML = '<i class="fa-solid fa-circle-check text-success"></i>';
                 cardNumberInput.classList.remove('input-error');
-                cardNameInput.focus(); // Auto-salto solo si es válida
+                cardNameInput.focus(); 
             } else {
                 cardNumberValidationIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-danger" title="Tarjeta Inválida"></i>';
-                cardNumberInput.classList.add('input-error'); // Activa la animación CSS Shake
-                vibrate([30, 50, 30]); // Vibración de error
+                cardNumberInput.classList.add('input-error'); 
+                vibrate([30, 50, 30]); 
             }
         } else {
             cardNumberValidationIcon.innerHTML = '';
@@ -145,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(e.key === 'Enter') cardExpiryInput.focus();
     });
 
-    // --- 6. Inputs: Fecha Única ---
+    // --- 6. Inputs: Fecha ---
     cardExpiryInput.addEventListener('input', (e) => {
         let val = e.target.value.replace(/\D/g, ''); 
         
@@ -224,169 +217,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 9. Animación de Pago y "Recibo" ---
-    // --- 9. Animación de Pago y "Recibo" ---
-    const checkoutFormContainer = document.getElementById('checkoutFormContainer');
-    const receiptContainer = document.getElementById('receiptContainer');
-    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
-    const btnPriceText = document.getElementById('btnPriceText');
-
-    payButton.addEventListener('click', (e) => {
-        e.preventDefault(); 
-
-        let cleanNumber = cardNumberInput.value.replace(/\s/g, '');
-        
-        // Validación antes de enviar
-        if(cleanNumber.length < 15 || !isValidLuhn(cleanNumber)) {
-            cardNumberInput.classList.add('input-error');
-            setTimeout(() => cardNumberInput.classList.remove('input-error'), 400);
-            return;
-        }
-
-        const originalText = payButton.innerHTML;
-        payButton.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Procesando Pago...';
-        payButton.disabled = true;
-
-        // Simulador de API Call
-        setTimeout(() => {
-            payButton.innerHTML = '<i class="fa-solid fa-check"></i> ¡Pago Exitoso!';
-            payButton.classList.add('btn-success-animated');
-            vibrate([100, 50, 100]); 
-            
-            // MUESTRA EL RECIBO DESPUÉS DE 1 SEGUNDO
-            setTimeout(() => {
-                // 1. Ocultar formulario
-                checkoutFormContainer.classList.add('d-none');
-                
-                // 2. Llenar datos dinámicos en el recibo
-                document.getElementById('receiptAmount').innerText = btnPriceText ? btnPriceText.innerText.replace('Pagar ', '') : '$1,999.00 MXN';
-                document.getElementById('receiptCard').innerText = '•••• ' + cleanNumber.slice(-4);
-                
-                let today = new Date();
-                document.getElementById('receiptDate').innerText = today.toLocaleDateString();
-
-                // 3. Mostrar el recibo
-                receiptContainer.classList.remove('d-none'); 
-            }, 1000);
-
-        }, 2000);
-    });
-
-    // --- Llenar datos dinámicos del Ticket ---
-
-// 1. Obtener Monto y Moneda (Asegúrate de tomarlo de tu input customAmount)
-let amountInput = document.getElementById('customAmount') ? document.getElementById('customAmount').value : 1999.00;
-let amount = parseFloat(amountInput) || 0;
-let currency = document.getElementById('currentCurrency') ? document.getElementById('currentCurrency').innerText : 'MXN';
-
-// 2. Desglose Matemático (Asumiendo 16% de IVA)
-let subtotal = amount / 1.16;
-let tax = amount - subtotal;
-
-// Función para formatear dinero (Ej: $1,999.00 MXN)
-const formatMoney = (num) => '$' + num.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + currency;
-
-document.getElementById('printSubtotal').innerText = formatMoney(subtotal);
-document.getElementById('printTax').innerText = formatMoney(tax);
-document.getElementById('printAmount').innerText = formatMoney(amount);
-
-// 3. Fecha y Hora Exacta
-let today = new Date();
-let dateStr = today.toLocaleDateString('es-MX'); // Formato DD/MM/AAAA
-let timeStr = today.toLocaleTimeString('es-MX', {hour: '2-digit', minute:'2-digit'});
-document.getElementById('printDateTime').innerText = `${dateStr} ${timeStr}`;
-
-// 4. ID de Transacción Aleatorio
-let randomTxn = Math.floor(100000 + Math.random() * 900000); // Ej: 482910
-document.getElementById('printTxn').innerText = randomTxn + 'A';
-
-// 5. Generar QR Dinámico 100% Real
-// Codificamos los datos para que al escanear muestre los detalles del cobro
-let qrData = `devsQUE_Pay|TXN:${randomTxn}A|Total:${amount}|Moneda:${currency}`;
-let qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}`;
-document.getElementById('printQR').src = qrUrl;
-
-
-    // --- 10. Botón Descargar PDF ---
-    if(downloadPdfBtn) {
-        downloadPdfBtn.addEventListener('click', () => {
-            // Llenar datos en la sección especial de impresión (printSection)
-            document.getElementById('printAmount').innerText = document.getElementById('receiptAmount').innerText;
-            document.getElementById('printCard').innerText = document.getElementById('receiptCard').innerText;
-            document.getElementById('printName').innerText = cardNameInput.value.toUpperCase() || 'CLIENTE';
-            
-            // Lanzar el cuadro de diálogo de impresión/PDF del navegador
-            window.print(); 
-        });
-    
-    }
-});
-
-// --- Selector de Moneda Dinámico ---
-    const currencySelects = document.querySelectorAll('.currency-select');
-    const currentCurrencySpan = document.getElementById('currentCurrency');
-    const currencyMenuBtn = document.getElementById('currencyMenu');
-    // Seleccionamos la imagen de la bandera dentro del botón
-    const currentFlagImg = currencyMenuBtn.querySelector('img'); 
-    const btnPriceText = document.getElementById('btnPriceText');
-
-    currencySelects.forEach(item => {
-        item.addEventListener('click', function(e) {
-            e.preventDefault(); // Evita que la página salte hacia arriba al hacer clic en el enlace '#'
-
-            // 1. Extraemos los datos ocultos en el HTML (data- attributes)
-            const currencyCode = this.getAttribute('data-curr');
-            const flagCode = this.getAttribute('data-flag');
-            const price = this.getAttribute('data-price');
-
-            // 2. Actualizamos el botón de la barra de navegación (Bandera y Texto)
-            currentCurrencySpan.innerText = currencyCode;
-            currentFlagImg.src = `https://flagcdn.com/w20/${flagCode}.png`;
-            currentFlagImg.alt = currencyCode;
-
-            // 3. Actualizamos el precio en el botón de "Pagar" principal
-            if (btnPriceText) {
-                btnPriceText.innerText = `Pagar ${price} ${currencyCode}`;
-            }
-
-            // 4. Movemos la clase 'active' para resaltar la opción elegida en el menú desplegable
-            currencySelects.forEach(link => link.classList.remove('active'));
-            this.classList.add('active');
-        });
-
-
-        // --- Monto Dinámico y Selector de Moneda ---
+    // --- 9. Monto Dinámico y Selector de Moneda ---
     const customAmountInput = document.getElementById('customAmount');
     const currencySelects = document.querySelectorAll('.currency-select');
     const currentCurrencySpan = document.getElementById('currentCurrency');
     const currencyMenuBtn = document.getElementById('currencyMenu');
-    const currentFlagImg = currencyMenuBtn.querySelector('img'); 
+    const currentFlagImg = currencyMenuBtn ? currencyMenuBtn.querySelector('img') : null; 
     const btnPriceText = document.getElementById('btnPriceText');
 
-    // Función para actualizar el texto del botón
     function updatePayButton() {
         if (!btnPriceText) return;
         
-        // Obtenemos el valor del input, si está vacío ponemos 0
-        let amount = customAmountInput.value || 0;
-        let currencyCode = currentCurrencySpan.innerText;
+        let amount = customAmountInput && customAmountInput.value ? customAmountInput.value : 1999.00;
+        let currencyCode = currentCurrencySpan ? currentCurrencySpan.innerText : 'MXN';
         
-        // Le damos formato con comas y decimales (ej: 1,999.00)
         let formattedAmount = Number(amount).toLocaleString('en-US', {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
 
-        // Actualizamos el botón gigante
         btnPriceText.innerText = `Pagar $${formattedAmount} ${currencyCode}`;
     }
 
-    // 1. Escuchar cada vez que el usuario escribe un número
     if (customAmountInput) {
         customAmountInput.addEventListener('input', updatePayButton);
     }
 
-    // 2. Escuchar cuando el usuario cambia de moneda (USD, EUR, MXN)
     currencySelects.forEach(item => {
         item.addEventListener('click', function(e) {
             e.preventDefault(); 
@@ -394,90 +250,224 @@ document.getElementById('printQR').src = qrUrl;
             const currencyCode = this.getAttribute('data-curr');
             const flagCode = this.getAttribute('data-flag');
 
-            // Cambiamos la barra de navegación
-            currentCurrencySpan.innerText = currencyCode;
-            currentFlagImg.src = `https://flagcdn.com/w20/${flagCode}.png`;
-            currentFlagImg.alt = currencyCode;
-
-            // Movemos la clase 'active'
+            if(currentCurrencySpan) currentCurrencySpan.innerText = currencyCode;
+            if(currentFlagImg) {
+                currentFlagImg.src = `https://flagcdn.com/w20/${flagCode}.png`;
+                currentFlagImg.alt = currencyCode;
+            }
             currencySelects.forEach(link => link.classList.remove('active'));
             this.classList.add('active');
-
-            // Llamamos a la función para que actualice el botón con la nueva moneda
             updatePayButton();
         });
     });
 
-    // Ejecutar una vez al inicio para que el formato empiece correcto
-    updatePayButton();
-    });
+    updatePayButton(); // Inicializar el botón
 
-    // --- INTERACTIVIDAD DEL FOOTER PREMIUM ---
-document.addEventListener('DOMContentLoaded', () => {
-    
-    // 1. Crear el contenedor de notificaciones
-    const toastContainer = document.createElement('div');
-    toastContainer.className = 'obsidian-toast-container';
-    document.body.appendChild(toastContainer);
+    // --- 10. Animación de Pago y "Recibo" ---
+    const checkoutFormContainer = document.getElementById('checkoutFormContainer');
+    const receiptContainer = document.getElementById('receiptContainer');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
 
-    // 2. Función robusta para mostrar la notificación
-    function showObsidianToast(message, iconClass = 'fa-solid fa-circle-info') {
-        const toast = document.createElement('div');
-        toast.className = 'obsidian-toast';
-        toast.innerHTML = `<i class="${iconClass}"></i> <span>${message}</span>`;
-        toastContainer.appendChild(toast);
+    payButton.addEventListener('click', (e) => {
+        e.preventDefault(); 
+
+        let cleanNumber = cardNumberInput.value.replace(/\s/g, '');
         
-        // Pequeño truco para forzar al navegador a procesar la animación
-        void toast.offsetWidth; 
-        toast.classList.add('show');
-        
-        // Quitar la notificación después de 3 segundos
+        if(cleanNumber.length < 15 || !isValidLuhn(cleanNumber)) {
+            cardNumberInput.classList.add('input-error');
+            setTimeout(() => cardNumberInput.classList.remove('input-error'), 400);
+            return;
+        }
+        payButton.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Procesando Pago...';
+        payButton.disabled = true;
         setTimeout(() => {
-            toast.classList.remove('show');
-            // Esperar a que termine la transición CSS para borrarlo del HTML
-            toast.addEventListener('transitionend', () => toast.remove());
-        }, 3000);
-    }
+            payButton.innerHTML = '<i class="fa-solid fa-check"></i> ¡Pago Exitoso!';
+            payButton.classList.add('btn-success-animated');
+            vibrate([100, 50, 100]); 
+            setTimeout(() => {
+                // Ocultar formulario
+                if(checkoutFormContainer) checkoutFormContainer.classList.add('d-none');
+                
+                // --- Lógica del Ticket Generada EXACTAMENTE al pagar ---
+                let finalAmountInput = customAmountInput && customAmountInput.value ? customAmountInput.value : 1999.00;
+                let finalAmount = parseFloat(finalAmountInput) || 0;
+                let finalCurrency = currentCurrencySpan ? currentCurrencySpan.innerText : 'MXN';
 
-    // 3. Interceptar SOLO los enlaces de texto (Ayuda, Términos, etc.)
-    const textLinks = document.querySelectorAll('.footer-links-ultra a, .footer-legal-links a');
-    textLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault(); // Bloquea la recarga de página
-            showObsidianToast('Redirigiendo al módulo protegido...', 'fa-solid fa-shield-halved');
-        });
+                let subtotal = finalAmount / 1.16;
+                let tax = finalAmount - subtotal;
+
+                const formatMoney = (num) => '$' + num.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + finalCurrency;
+
+                // Llenar recibo visual
+                if(document.getElementById('receiptAmount')) document.getElementById('receiptAmount').innerText = formatMoney(finalAmount);
+                if(document.getElementById('receiptCard')) document.getElementById('receiptCard').innerText = '•••• ' + cleanNumber.slice(-4);
+                
+                let today = new Date();
+                if(document.getElementById('receiptDate')) document.getElementById('receiptDate').innerText = today.toLocaleDateString();
+
+                // Llenar datos de impresión
+                if(document.getElementById('printSubtotal')) document.getElementById('printSubtotal').innerText = formatMoney(subtotal);
+                if(document.getElementById('printTax')) document.getElementById('printTax').innerText = formatMoney(tax);
+                if(document.getElementById('printAmount')) document.getElementById('printAmount').innerText = formatMoney(finalAmount);
+                
+                let dateStr = today.toLocaleDateString('es-MX'); 
+                let timeStr = today.toLocaleTimeString('es-MX', {hour: '2-digit', minute:'2-digit'});
+                if(document.getElementById('printDateTime')) document.getElementById('printDateTime').innerText = `${dateStr} ${timeStr}`;
+
+                let randomTxn = Math.floor(100000 + Math.random() * 900000);
+                if(document.getElementById('printTxn')) document.getElementById('printTxn').innerText = randomTxn + 'A';
+
+                // Código QR
+                let qrData = `devsQUE_Pay|TXN:${randomTxn}A|Total:${finalAmount}|Moneda:${finalCurrency}`;
+                let qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}`;
+                if(document.getElementById('printQR')) document.getElementById('printQR').src = qrUrl;
+
+                // Mostrar recibo
+                if(receiptContainer) receiptContainer.classList.remove('d-none'); 
+            }, 1000);
+
+        }, 2000);
     });
 
-    // 4. Auto-completar Tarjetas de Prueba
-    const cardInputs = {
-        'fa-cc-visa': '4242 4242 4242 4242',
-        'fa-cc-mastercard': '5555 5555 5555 4444',
-        'fa-cc-amex': '3782 822463 10005',
-        'fa-cc-apple-pay': 'Apple Pay'
+    // --- 11. Botón Descargar PDF ---
+    if(downloadPdfBtn) {
+        downloadPdfBtn.addEventListener('click', () => {
+            if(document.getElementById('printCard')) document.getElementById('printCard').innerText = document.getElementById('receiptCard').innerText;
+            if(document.getElementById('printName')) document.getElementById('printName').innerText = cardNameInput.value.toUpperCase() || 'CLIENTE';       
+            window.print(); 
+        });
+    }
+});
+
+// --- 3. Ventana Modal para TODOS los Enlaces de Texto ---
+    
+    // Base de datos exacta para los enlaces de tu footer
+    const baseDeDatosFooter = {
+        "Documentación API": {
+            titulo: "Obsidian Developer API",
+            texto: "<p>Nuestra API RESTful te permite crear integraciones personalizadas con latencia ultra-baja.</p><p><strong>Endpoint Base:</strong> <code>https://api.obsidianpay.com/v1/</code></p><p>La documentación completa incluye librerías para React, Node.js, Python y PHP. Requiere autenticación mediante <i>Bearer Token</i>. Visita tu panel de control para generar tus llaves de prueba (Test Mode).</p>"
+        },
+        "Centro de Ayuda": {
+            titulo: "Centro de Resolución",
+            texto: "<p>Bienvenido al soporte de Nivel Dios.</p><p>Aquí encontrarás guías de integración rápida, resolución de códigos de rechazo bancario y tutoriales paso a paso para maximizar la tasa de conversión de tu checkout.</p><p>Si tienes un plan Enterprise, tu Technical Account Manager (TAM) está disponible 24/7.</p>"
+        },
+        "Reportar un Bug": {
+            titulo: "Programa Bug Bounty",
+            texto: "<p>Recompensamos a los desarrolladores e investigadores de seguridad que nos ayuden a mantener nuestra infraestructura blindada.</p><p>Envía tu reporte de vulnerabilidad (PoC) a <strong>security@obsidianpay.com</strong>.</p><p>💰 Recompensas desde $500 hasta $25,000 USD dependiendo de la severidad del hallazgo (CVSS).</p>"
+        },
+        "Tarifas": {
+            titulo: "Estructura de Tarifas Transparentes",
+            texto: "<p>Ofrecemos precios diseñados para escalar junto con tu negocio, sin costos ocultos:</p><ul style='color: #bf953f;'><li><strong>Tarjetas Nacionales:</strong> 2.9% + $2.50 MXN</li><li><strong>Tarjetas Internacionales:</strong> 3.9% + $2.50 MXN</li><li><strong>Apple Pay:</strong> Misma tarifa que tarjeta estándar.</li></ul><p>Liquidación de fondos en 24 horas hábiles para cuentas verificadas.</p>"
+        },
+        "Términos": {
+            titulo: "Términos de Servicio",
+            texto: "<p>Al utilizar Obsidian Pay, aceptas someterte a nuestros términos de uso. Toda transacción procesada a través de nuestra infraestructura está sujeta a revisión por nuestros modelos de Inteligencia Artificial anti-fraude (Radar).</p><p>Obsidian Pay se reserva el derecho de pausar liquidaciones en cuentas que presenten picos inusuales de contracargos (disputas), protegiendo así el ecosistema financiero.</p>"
+        },
+        "Privacidad": {
+            titulo: "Aviso de Privacidad",
+            texto: "<p>Tu privacidad es nuestra directiva principal. Los datos sensibles de las tarjetas de crédito son tokenizados y encriptados utilizando el estándar <strong>AES-256</strong> directamente en el navegador del cliente.</p><p>Nunca almacenamos el CVC/CVV en nuestros servidores bajo ninguna circunstancia, cumpliendo estrictamente con la normativa global <strong>PCI-DSS Nivel 1</strong>.</p>"
+        },
+        "Cookies": {
+            titulo: "Política de Cookies",
+            texto: "<p>Utilizamos cookies esenciales y criptográficas para garantizar la seguridad de tu sesión de pago y prevenir ataques de falsificación de peticiones en sitios cruzados (CSRF).</p><p>No utilizamos cookies de seguimiento publicitario de terceros en el entorno del Checkout. Tu sesión de pago está aislada y protegida.</p>"
+        }
     };
 
-    document.querySelectorAll('.pay-box').forEach(box => {
-        box.addEventListener('click', () => {
-            const iconElement = box.querySelector('i');
-            if (!iconElement) return;
-            
-            const iconClass = iconElement.classList[1]; // Obtiene ej. "fa-cc-visa"
-            const testNumber = cardInputs[iconClass];
-            
-            if (testNumber === 'Apple Pay') {
-                showObsidianToast('Iniciando pasarela de Apple Pay...', 'fa-brands fa-apple');
-            } else {
-                // Ajusta este selector para que coincida con tu input real de tarjeta
-                const inputTarjeta = document.getElementById('numeroTarjeta') || document.querySelector('input[placeholder*="Tarjeta"]');
+    // Elementos del Modal
+    const modalOverlay = document.getElementById('obsidianModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    if (modalOverlay && modalTitle && modalBody) {
+        // Interceptar enlaces del footer
+        const textLinks = document.querySelectorAll('.footer-links-ultra a, .footer-legal-links a');
+        
+        textLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault(); // Evita que la página salte
                 
-                if (inputTarjeta) {
-                    inputTarjeta.value = testNumber;
-                    showObsidianToast(`Tarjeta de prueba insertada con éxito`, 'fa-solid fa-check-circle');
-                    inputTarjeta.dispatchEvent(new Event('input', { bubbles: true })); 
+                // Obtenemos el texto exacto del enlace (ej: "Centro de Ayuda")
+                const linkText = link.textContent.trim(); 
+                
+                // Si el texto existe en nuestra base de datos, mostramos el modal
+                if (baseDeDatosFooter[linkText]) {
+                    modalTitle.textContent = baseDeDatosFooter[linkText].titulo;
+                    modalBody.innerHTML = baseDeDatosFooter[linkText].texto;
+                    modalOverlay.classList.add('active'); // Muestra el cristal oscuro
                 } else {
-                    console.warn("Obsidian Pay: No se encontró el input de la tarjeta.");
+                    // Si por error agregas un enlace nuevo en el HTML que no está aquí, muestra el toast
+                    showObsidianToast('Módulo en desarrollo...', 'fa-solid fa-code');
                 }
+            });
+        });
+
+        // Cerrar el modal al hacer clic en la "X"
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', () => {
+                modalOverlay.classList.remove('active');
+            });
+        }
+
+        // Cerrar el modal al hacer clic en el fondo oscuro (fuera de la caja)
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+    // 1. Seleccionamos los elementos del modal
+    const modalOverlay = document.getElementById('obsidianModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    // 2. Creamos un diccionario con la información para cada enlace
+    const modalData = {
+        'Documentación API': 'Aquí encontrarás toda la documentación técnica (Endpoints, Webhooks, SDKs) para integrar la pasarela de Obsidian Pay en tu aplicación.',
+        'Centro de Ayuda': 'Nuestro equipo de soporte está disponible 24/7. Encuentra guías rápidas, tutoriales y contacto directo con nuestros ingenieros.',
+        'Reportar un Bug': '¿Encontraste un problema? Nuestro programa de Bug Bounty recompensa a los desarrolladores que nos ayudan a mantener la plataforma segura.',
+        'Tarifas': 'Transparencia total: cobramos una comisión competitiva del <strong>2.9% + $3.00 MXN</strong> por transacción exitosa. Sin cargos ocultos ni mensualidades.',
+        'Términos': 'Al usar Obsidian Pay, aceptas nuestros términos de servicio orientados a garantizar transacciones seguras y el cumplimiento de las normativas financieras vigentes.',
+        'Privacidad': 'Tus datos son tuyos. Cumplimos con las normativas GDPR y no compartimos información con terceros. Todo el tráfico está protegido con cifrado AES-256.',
+        'Cookies': 'Utilizamos cookies estrictamente necesarias para mantener tu sesión segura, prevenir fraudes y garantizar el rendimiento de la pasarela.'
+    };
+
+    // 3. Buscamos todos los enlaces del footer
+    // Usamos las clases que ya tienes en tu HTML
+    const footerLinks = document.querySelectorAll('.footer-links-ultra a, .footer-legal-links a');
+
+    // 4. Le agregamos el evento de clic a cada enlace
+    footerLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault(); // Evita que la página salte hacia arriba por el href="#"
+            
+            const linkText = link.textContent.trim();
+            
+            // Si el texto del enlace coincide con nuestro diccionario, abrimos el modal
+            if (modalData[linkText]) {
+                modalTitle.innerHTML = `<i class="fa-solid fa-cube"></i> ${linkText}`;
+                modalBody.innerHTML = `<p>${modalData[linkText]}</p>`;
+                modalOverlay.classList.add('active'); // Esta clase lanza la animación CSS
             }
         });
     });
+
+    // 5. Función para cerrar el modal con el botón X
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+        });
+    }
+
+    // 6. Función para cerrar el modal si haces clic afuera de la caja oscura
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        });
+    }
 });
