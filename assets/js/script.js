@@ -320,8 +320,6 @@ document.getElementById('printQR').src = qrUrl;
         });
     
     }
-
-    
 });
 
 // --- Selector de Moneda Dinámico ---

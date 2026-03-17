@@ -19,7 +19,6 @@
   
   <span>Obsidian Pay</span>
   
-  <span class="badge bg-gold text-dark fw-normal premium-badge ms-1 shadow-gold">Nivel Dios 🚀</span>
 </a>
 
             <div class="d-none d-md-flex align-items-center gap-3 text-white-50">
@@ -57,7 +56,27 @@
                         <div class="glare" id="glareEffect"></div>
                         <div class="card-front glass-card p-4 d-flex flex-column justify-content-between">
                             <div class="d-flex justify-content-between align-items-start">
-                                <div class="chip"></div>
+                                <svg class="smart-chip" viewBox="0 0 50 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f9d976"/>
+            <stop offset="50%" stop-color="#e1b849"/>
+            <stop offset="100%" stop-color="#bd9120"/>
+            </linearGradient>
+            </defs>
+            <rect width="50" height="40" rx="6" fill="url(#gold-grad)" stroke="#8b6b1c" stroke-width="1"/>
+            <rect x="18" y="10" width="14" height="20" rx="2" fill="none" stroke="#7a5c13" stroke-width="1.2"/>
+            <path d="M 0 12 L 18 12 
+                     M 0 20 L 18 20 
+                     M 0 28 L 18 28 
+                     M 32 12 L 50 12 
+                     M 32 20 L 50 20 
+                     M 32 28 L 50 28" 
+                stroke="#7a5c13" stroke-width="1.2" fill="none"/>     
+  <path d="M 22 10 A 3 3 0 0 1 28 10 
+           M 22 30 A 3 3 0 0 0 28 30" 
+        stroke="#7a5c13" stroke-width="1.2" fill="none"/>
+</svg>
                                 <i class="fa-solid fa-wifi fa-rotate-90 text-white-50 fs-4"></i>
                             </div>
                             <div id="amexFrontCvv" class="amex-cvv-front fw-bold"></div>
@@ -171,8 +190,11 @@
 
     <div class="print-only-receipt text-dark receipt-card" id="printSection">
     <div class="receipt-header">
-        <h1 style="color: #bf953f; font-weight: 800; margin-bottom: 5px;">Obsidian Pay</h1>
-        <p style="text-transform: uppercase; letter-spacing: 2px; color: #777; font-size: 0.85rem;">Comprobante de Pago</p>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 5px;">
+            <img src="./assets/img/dolar.png" alt="Obsidian Pay Logo" style="width: 35px; height: 35px; object-fit: contain;">
+            <h1 style="color: #bf953f; font-weight: 800; margin: 0;">Obsidian Pay</h1>
+        </div>
+        <p style="text-transform: uppercase; letter-spacing: 2px; color: #777; font-size: 0.85rem; margin-top: 5px;">Comprobante de Pago</p>
     </div>
 
     <hr class="receipt-divider">
@@ -232,5 +254,79 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/script.js"></script>
+
+    <footer class="checkout-footer-enterprise mt-5 pt-5 pb-3">
+    <div class="container">
+        <div class="row gy-4 mb-5">
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="text-white fw-bold fs-5" style="letter-spacing: 1px;">Obsidian Pay</span>
+                </div>
+                <p class="text-muted mb-4" style="font-size: 0.85rem; line-height: 1.6;">
+                    La pasarela de pagos definitiva para negocios de alto rendimiento. Infraestructura financiera de grado militar diseñada para maximizar tu conversión.
+                </p>
+                <div class="social-icons d-flex gap-3">
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="text-white mb-3 fw-semibold" style="letter-spacing: 0.5px;">Plataforma</h6>
+                <ul class="list-unstyled footer-links-stacked mb-0">
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Documentación API</a></li>
+                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Aviso de Privacidad</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="text-white mb-3 fw-semibold" style="letter-spacing: 0.5px;">Métodos Aceptados</h6>
+                <div class="payment-methods d-flex flex-wrap gap-2 mb-3">
+                    <div class="pay-icon" title="Visa"><i class="fa-brands fa-cc-visa"></i></div>
+                    <div class="pay-icon" title="Mastercard"><i class="fa-brands fa-cc-mastercard"></i></div>
+                    <div class="pay-icon" title="American Express"><i class="fa-brands fa-cc-amex"></i></div>
+                    <div class="pay-icon" title="Apple Pay"><i class="fa-brands fa-cc-apple-pay"></i></div>
+                </div>
+                <p class="text-muted m-0" style="font-size: 0.75rem;">Soporte para más de 135 divisas a nivel global.</p>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="text-white mb-3 fw-semibold" style="letter-spacing: 0.5px;">Seguridad Global</h6>
+                <div class="d-flex flex-column gap-3">
+                    <div class="security-card">
+                        <div class="icon-box"><i class="fa-solid fa-lock" style="color: #bf953f;"></i></div>
+                        <div>
+                            <span class="d-block fw-bold text-white" style="font-size: 0.85rem;">Cifrado AES-256</span>
+                            <span class="text-muted" style="font-size: 0.7rem;">Tráfico seguro extremo a extremo</span>
+                        </div>
+                    </div>
+                    <div class="security-card">
+                        <div class="icon-box"><i class="fa-solid fa-shield-halved" style="color: #bf953f;"></i></div>
+                        <div>
+                            <span class="d-block fw-bold text-white" style="font-size: 0.85rem;">PCI DSS Nivel 1</span>
+                            <span class="text-muted" style="font-size: 0.7rem;">Máximo estándar de cumplimiento</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.08) !important; margin-bottom: 20px;">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="text-muted mb-0" style="font-size: 0.8rem;">
+                &copy; 2026 <strong>Obsidian Pay</strong>. Todos los derechos reservados.
+            </p>
+            <div class="d-flex align-items-center gap-2 mt-2 mt-md-0 text-muted" style="font-size: 0.8rem; cursor: pointer;">
+                <i class="fa-solid fa-earth-americas" style="color: #bf953f;"></i>
+                <span>México (Español)</span>
+            </div>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

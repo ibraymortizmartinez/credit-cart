@@ -271,3 +271,95 @@ input[type="number"] {
     margin-top: 15px;
     font-family: 'Inter', sans-serif; /* Regresamos a fuente moderna para el email */
 }
+
+/* Estilo para el nuevo chip SVG */
+.smart-chip {
+    width: 48px;  /* Ajusta si lo quieres más grande o pequeño */
+    height: auto;
+    border-radius: 6px;
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2); /* Efecto hundido */
+    margin-bottom: 20px; /* Para separarlo de los números de la tarjeta */
+}
+
+/* --- Estilos Footer Enterprise --- */
+.checkout-footer-enterprise {
+    background-color: #0d0d0d; /* Un tono microscópicamente distinto al fondo para separarlo */
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: auto;
+}
+
+/* Redes Sociales */
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.social-icons a:hover {
+    background: #bf953f;
+    color: #000;
+    transform: translateY(-3px);
+    border-color: #bf953f;
+}
+
+/* Enlaces en columna */
+.footer-links-stacked li {
+    margin-bottom: 12px;
+}
+.footer-links-stacked a {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+.footer-links-stacked a:hover {
+    color: #bf953f; /* Tu dorado */
+}
+
+/* Iconos de tarjetas (Visa, Master, etc) */
+.payment-methods .pay-icon {
+    font-size: 1.8rem;
+    color: #666;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+.payment-methods .pay-icon:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Tarjetas de Seguridad Detalladas */
+.security-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: border-color 0.3s ease;
+}
+.security-card:hover {
+    border-color: rgba(191, 149, 63, 0.4); /* Brillo dorado en el borde al pasar el ratón */
+}
+.security-card .icon-box {
+    background: rgba(191, 149, 63, 0.1); /* Cuadro doradito transparente para el candado */
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
