@@ -411,3 +411,73 @@ document.getElementById('printQR').src = qrUrl;
     // Ejecutar una vez al inicio para que el formato empiece correcto
     updatePayButton();
     });
+
+    // --- INTERACTIVIDAD DEL FOOTER PREMIUM ---
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // 1. Crear el contenedor de notificaciones
+    const toastContainer = document.createElement('div');
+    toastContainer.className = 'obsidian-toast-container';
+    document.body.appendChild(toastContainer);
+
+    // 2. Función robusta para mostrar la notificación
+    function showObsidianToast(message, iconClass = 'fa-solid fa-circle-info') {
+        const toast = document.createElement('div');
+        toast.className = 'obsidian-toast';
+        toast.innerHTML = `<i class="${iconClass}"></i> <span>${message}</span>`;
+        toastContainer.appendChild(toast);
+        
+        // Pequeño truco para forzar al navegador a procesar la animación
+        void toast.offsetWidth; 
+        toast.classList.add('show');
+        
+        // Quitar la notificación después de 3 segundos
+        setTimeout(() => {
+            toast.classList.remove('show');
+            // Esperar a que termine la transición CSS para borrarlo del HTML
+            toast.addEventListener('transitionend', () => toast.remove());
+        }, 3000);
+    }
+
+    // 3. Interceptar SOLO los enlaces de texto (Ayuda, Términos, etc.)
+    const textLinks = document.querySelectorAll('.footer-links-ultra a, .footer-legal-links a');
+    textLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault(); // Bloquea la recarga de página
+            showObsidianToast('Redirigiendo al módulo protegido...', 'fa-solid fa-shield-halved');
+        });
+    });
+
+    // 4. Auto-completar Tarjetas de Prueba
+    const cardInputs = {
+        'fa-cc-visa': '4242 4242 4242 4242',
+        'fa-cc-mastercard': '5555 5555 5555 4444',
+        'fa-cc-amex': '3782 822463 10005',
+        'fa-cc-apple-pay': 'Apple Pay'
+    };
+
+    document.querySelectorAll('.pay-box').forEach(box => {
+        box.addEventListener('click', () => {
+            const iconElement = box.querySelector('i');
+            if (!iconElement) return;
+            
+            const iconClass = iconElement.classList[1]; // Obtiene ej. "fa-cc-visa"
+            const testNumber = cardInputs[iconClass];
+            
+            if (testNumber === 'Apple Pay') {
+                showObsidianToast('Iniciando pasarela de Apple Pay...', 'fa-brands fa-apple');
+            } else {
+                // Ajusta este selector para que coincida con tu input real de tarjeta
+                const inputTarjeta = document.getElementById('numeroTarjeta') || document.querySelector('input[placeholder*="Tarjeta"]');
+                
+                if (inputTarjeta) {
+                    inputTarjeta.value = testNumber;
+                    showObsidianToast(`Tarjeta de prueba insertada con éxito`, 'fa-solid fa-check-circle');
+                    inputTarjeta.dispatchEvent(new Event('input', { bubbles: true })); 
+                } else {
+                    console.warn("Obsidian Pay: No se encontró el input de la tarjeta.");
+                }
+            }
+        });
+    });
+});
