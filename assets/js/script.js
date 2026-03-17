@@ -283,5 +283,41 @@ document.addEventListener('DOMContentLoaded', () => {
             // Lanzar el cuadro de diálogo de impresión/PDF del navegador
             window.print(); 
         });
+    
     }
+
+    
 });
+
+// --- Selector de Moneda Dinámico ---
+    const currencySelects = document.querySelectorAll('.currency-select');
+    const currentCurrencySpan = document.getElementById('currentCurrency');
+    const currencyMenuBtn = document.getElementById('currencyMenu');
+    // Seleccionamos la imagen de la bandera dentro del botón
+    const currentFlagImg = currencyMenuBtn.querySelector('img'); 
+    const btnPriceText = document.getElementById('btnPriceText');
+
+    currencySelects.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault(); // Evita que la página salte hacia arriba al hacer clic en el enlace '#'
+
+            // 1. Extraemos los datos ocultos en el HTML (data- attributes)
+            const currencyCode = this.getAttribute('data-curr');
+            const flagCode = this.getAttribute('data-flag');
+            const price = this.getAttribute('data-price');
+
+            // 2. Actualizamos el botón de la barra de navegación (Bandera y Texto)
+            currentCurrencySpan.innerText = currencyCode;
+            currentFlagImg.src = `https://flagcdn.com/w20/${flagCode}.png`;
+            currentFlagImg.alt = currencyCode;
+
+            // 3. Actualizamos el precio en el botón de "Pagar" principal
+            if (btnPriceText) {
+                btnPriceText.innerText = `Pagar ${price} ${currencyCode}`;
+            }
+
+            // 4. Movemos la clase 'active' para resaltar la opción elegida en el menú desplegable
+            currencySelects.forEach(link => link.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
