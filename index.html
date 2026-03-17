@@ -11,41 +11,38 @@
 </head>
 <body class="bg-theme-default">
 
-    <nav class="navbar custom-glass-nav fixed-top w-100 transition-all">
-        <div class="container d-flex justify-content-between align-items-center py-2">
-            
-            <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="#">
-  <img src="./assets/img/dolar.png" alt="Icono" class="title-icon">
-  
-  <span>Obsidian Pay</span>
-  
-</a>
+    <nav class="navbar custom-glass-nav fixed-top w-100 transition-all shadow-lg">
+    <div class="container d-flex justify-content-between align-items-center py-2">
+        
+        <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="#">
+            <img src="./assets/img/dolar.png" alt="Icono" class="title-icon">
+            <span>Obsidian Pay</span>
+        </a>
 
-            <div class="d-none d-md-flex align-items-center gap-3 text-white-50">
-                <div class="d-flex align-items-center gap-2 trust-indicator me-2" title="Certificación PCI DSS">
+        <div class="d-flex align-items-center gap-2 gap-md-3">
+            
+            <div class="d-none d-lg-flex align-items-center gap-3 text-white-50">
+                <div class="d-flex align-items-center gap-2 trust-indicator" title="Certificación PCI DSS">
                     <i class="fa-solid fa-shield-halved text-gold"></i>
                     <small class="fw-medium tracking-wide">Pago 100% Seguro</small>
                 </div>
-
                 <div class="vr bg-white opacity-25" style="height: 24px; width: 1.5px;"></div>
+            </div>
 
-                <div class="dropdown custom-dropdown">
-                    <button class="btn btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" id="currencyMenu" data-bs-toggle="dropdown">
-                        <img src="https://flagcdn.com/w20/mx.png" alt="MXN" width="18" class="rounded-1"> <span id="currentCurrency">MXN</span>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end glass-dropdown shadow-lg mt-2">
-                        <li><a class="dropdown-item currency-select active" href="#" data-curr="MXN" data-flag="mx" data-price="$1,999.00"><img src="https://flagcdn.com/w20/mx.png" width="18" class="me-2"> MXN (Pesos)</a></li>
-                        <li><a class="dropdown-item currency-select" href="#" data-curr="USD" data-flag="us" data-price="$99.00"><img src="https://flagcdn.com/w20/us.png" width="18" class="me-2"> USD (Dólares)</a></li>
-                        <li><a class="dropdown-item currency-select" href="#" data-curr="EUR" data-flag="eu" data-price="€89.00"><img src="https://flagcdn.com/w20/eu.png" width="18" class="me-2"> EUR (Euros)</a></li>
-                    </ul>
-                </div>
-
-                <button class="btn btn-sm btn-outline-light rounded-pill px-3 ms-2 d-flex align-items-center gap-2 return-btn hover-gold">
-                    <i class="fa-solid fa-arrow-left-long"></i> <span class="fw-medium">Volver</span>
+            <div class="dropdown custom-dropdown">
+                <button class="btn btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" id="currencyMenu" data-bs-toggle="dropdown">
+                    <img src="https://flagcdn.com/w20/mx.png" alt="MXN" width="18" class="rounded-1"> 
+                    <span id="currentCurrency">MXN</span>
                 </button>
+                <ul class="dropdown-menu dropdown-menu-end glass-dropdown shadow-lg mt-2">
+                    <li><a class="dropdown-item currency-select active" href="#" data-curr="MXN" data-flag="mx"><img src="https://flagcdn.com/w20/mx.png" width="18" class="me-2"> MXN (Pesos)</a></li>
+                    <li><a class="dropdown-item currency-select" href="#" data-curr="USD" data-flag="us"><img src="https://flagcdn.com/w20/us.png" width="18" class="me-2"> USD (Dólares)</a></li>
+                    <li><a class="dropdown-item currency-select" href="#" data-curr="EUR" data-flag="eu"><img src="https://flagcdn.com/w20/eu.png" width="18" class="me-2"> EUR (Euros)</a></li>
+                </ul>
             </div>
         </div>
-    </nav>
+    </div>
+</nav>
 
     <main class="container d-flex align-items-center justify-content-center min-vh-100 py-4 custom-main-pad">
         <div class="row w-100 justify-content-center align-items-center hide-on-print">
@@ -131,7 +128,7 @@
                         <div class="row">
                             <div class="col-6 mb-3 floating-group position-relative">
                                 <input type="tel" class="form-control custom-input req-field" id="cardExpiry" autocomplete="cc-exp" maxlength="5" placeholder=" ">
-                                <label for="cardExpiry">Caducidad (MM/YY)</label>
+                                <label for="cardExpiry">(MM/YY)</label>
                             </div>
                             <div class="col-6 mb-3 floating-group position-relative">
                                 <input type="password" class="form-control custom-input req-field" id="cardCvv" autocomplete="cc-csc" maxlength="4" placeholder=" ">

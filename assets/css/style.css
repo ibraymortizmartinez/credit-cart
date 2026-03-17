@@ -85,7 +85,32 @@ main {
 .floating-group .custom-input:focus ~ label, .floating-group .custom-input:not(:placeholder-shown) ~ label { top: 16px; font-size: 0.75rem; color: var(--primary-gold); }
 .floating-group .custom-input:focus { border-color: var(--primary-gold); box-shadow: 0 0 15px rgba(191, 149, 63, 0.2); outline: none; }
 .validation-icon { position: absolute; right: 15px; top: 18px; font-size: 1.2rem; }
-.cvv-tooltip { position: absolute; right: 15px; top: 22px; color: rgba(255,255,255,0.4); cursor: pointer; }
+.cvv-tooltip {
+    margin-left: 10px; /* Ajusta este valor según lo que prefieras */
+    color: #bf953f; /* Color grisáceo opcional para que sea sutil */
+    cursor: help; /* Cambia el cursor para indicar que es ayuda */
+    transition: color 0.1s ease; /* Efecto suave de color */
+}
+
+/* Opcional: un efecto al pasar el mouse */
+.cvv-tooltip:hover {
+    color: #bf953f; /* Se vuelve dorado al pasar el mouse */
+}
+
+/* --- Solución definitiva para la Navbar y la Tarjeta --- */
+main.custom-main-pad {
+    padding-top: 100px !important; /* Espacio exacto para que no tape la Navbar */
+    align-items: flex-start !important; /* Obliga al contenido a empezar abajo de la Navbar en celulares */
+    padding-bottom: 40px; /* Un poco de respiro al final de la página */
+}
+
+/* Solo en pantallas de computadora (donde sobra espacio) volvemos a centrarlo */
+@media (min-width: 992px) {
+    main.custom-main-pad {
+        padding-top: 0 !important;
+        align-items: center !important; /* Vuelve al centrado perfecto */
+    }
+}
 
 /* --- BOTONES DE PAGO --- */
 .custom-btn { background: var(--gold-gradient); border: none; border-radius: 10px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
