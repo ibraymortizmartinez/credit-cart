@@ -1,19 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Inputs
+    // --- Referencias al DOM ---
     const cardNumberInput = document.getElementById('cardNumber');
     const cardNameInput = document.getElementById('cardName');
-    const cardExpiryInput = document.getElementById('cardExpiry'); // Ahora es input único
+    const cardExpiryInput = document.getElementById('cardExpiry'); 
     const cardCvvInput = document.getElementById('cardCvv');
     const payButton = document.getElementById('payButton');
 
-    // Displays
     const cardNumDisplay = document.getElementById('cardNumDisplay');
     const cardNameDisplay = document.getElementById('cardNameDisplay');
     const cardExpiryDisplay = document.getElementById('cardExpiryDisplay');
     const cardCvvDisplay = document.getElementById('cardCvvDisplay');
     const amexFrontCvv = document.getElementById('amexFrontCvv');
     
-    // Contenedores
     const creditCard = document.getElementById('creditCard');
     const bodyElement = document.body;
     const cardNumberValidationIcon = document.getElementById('cardNumberValidationIcon');
@@ -27,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (navigator.vibrate) navigator.vibrate(ms);
     };
 
-    // --- 2. Algoritmo de Luhn (Validación Matemática) ---
+    // --- 2. Algoritmo de Luhn ---
     const isValidLuhn = (numStr) => {
         if (!numStr || numStr.length < 13) return false;
         let arr = numStr.split('').reverse().map(x => parseInt(x));
@@ -38,45 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return sum % 10 === 0;
     };
 
-    // --- 3. Número de Tarjeta y Pegado Inteligente ---
-    cardNumberInput.addEventListener('paste', (e) => {
-        e.preventDefault();
-        let pasteData = (e.clipboardData || window.clipboardData).getData('text');
-        // Smart Paste: quita guiones, letras, espacios y deja solo números
-        let cleanData = pasteData.replace(/\D/g, '').substring(0, 16);
-        cardNumberInput.value = cleanData.match(/.{1,4}/g)?.join(' ') || '';
-        cardNumberInput.dispatchEvent(new Event('input')); // Forzar actualización visual
-    });
-
-    cardNumberInput.addEventListener('input', (e) => {
-        let val = e.target.value.replace(/\D/g, ''); 
-        // Formato con espacios
-        let formattedStr = val.match(/.{1,4}/g)?.join(' ') || '';
-        e.target.value = formattedStr; 
-        
-        // Visual: Rellenar con puntos (••••)
-        let displayStr = val.padEnd(16, '•').match(/.{1,4}/g).join(' ');
-        cardNumDisplay.innerText = val.length > 0 ? displayStr : '•••• •••• •••• ••••';
-
-        detectCardType(val);
-
-        // Auto-salto y Validación
-        if (val.length === (isAmex ? 15 : 16)) {
-            vibrate(30);
-            cardNameInput.focus();
-            if (isValidLuhn(val)) {
-                cardNumberValidationIcon.innerHTML = '<i class="fa-solid fa-circle-check text-success"></i>';
-            } else {
-                cardNumberValidationIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-danger" title="Tarjeta Inválida"></i>';
-            }
-        } else {
-            cardNumberValidationIcon.innerHTML = '';
-        }
-    });
-
-    // --- 4. Detección de Tarjeta y Temas (Color Fluido) ---
+    // --- 3. Detección Dinámica de Tarjeta ---
     const detectCardType = (number) => {
-        let visualLogo = '<i class="fa-brands fa-cc-visa"></i>'; // Default fallback
+        let visualLogo = '<i class="fa-brands fa-cc-visa fa-xl"></i>'; // Fallback
         let themeClass = 'theme-default'; 
         let bodyTheme = 'bg-theme-default';
 
@@ -85,8 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const amexRegex = /^3[47]/;
 
         isAmex = false;
-        cardCvvInput.maxLength = 3; // Reset CVV
-        amexFrontCvv.style.display = 'none';
+        cardCvvInput.maxLength = 3; 
+        if (amexFrontCvv) amexFrontCvv.style.display = 'none';
 
         if (visaRegex.test(number)) {
             visualLogo = '<i class="fa-brands fa-cc-visa fa-2xl"></i>'; 
@@ -97,84 +59,132 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (amexRegex.test(number)) {
             visualLogo = '<i class="fa-brands fa-cc-amex fa-2xl"></i>';
             themeClass = 'theme-amex'; bodyTheme = 'bg-theme-amex';
-            // Configuración "Nivel Dios" para Amex
             isAmex = true;
             cardCvvInput.maxLength = 4;
-            amexFrontCvv.style.display = 'block';
+            if (amexFrontCvv) amexFrontCvv.style.display = 'block';
         } else if (number.length > 0) {
             visualLogo = '<i class="fa-solid fa-credit-card fa-xl"></i>';
         }
 
-        // Aplicar estilos
         creditCard.className = `credit-card-inner ${themeClass}`;
         bodyElement.className = bodyTheme;
         networkLogoDisplay.innerHTML = visualLogo;
     };
 
-    // --- 5. Titular: Bloquear números y Auto-ajustar fuente ---
+    // --- 4. Inputs: Número de Tarjeta (CORREGIDO) ---
+    cardNumberInput.addEventListener('paste', (e) => {
+        e.preventDefault();
+        let pasteData = (e.clipboardData || window.clipboardData).getData('text');
+        // Limpiamos todo menos números y disparamos el evento input para que se formatee
+        cardNumberInput.value = pasteData.replace(/\D/g, '');
+        cardNumberInput.dispatchEvent(new Event('input'));
+    });
+
+    cardNumberInput.addEventListener('input', (e) => {
+        let val = e.target.value.replace(/\D/g, ''); 
+        
+        // 1. Detectamos primero para saber si es Amex (15 dígitos) o normal (16 dígitos)
+        detectCardType(val);
+
+        // 2. Bloqueamos matemáticamente que el usuario escriba más del límite
+        const maxLength = isAmex ? 15 : 16;
+        val = val.substring(0, maxLength);
+
+        // 3. Formateamos el texto DENTRO del input de texto
+        let formattedStr = '';
+        if (isAmex) {
+            let p1 = val.substring(0, 4);
+            let p2 = val.substring(4, 10);
+            let p3 = val.substring(10, 15);
+            formattedStr = [p1, p2, p3].filter(Boolean).join(' '); // Formato 4-6-5
+        } else {
+            formattedStr = val.match(/.{1,4}/g)?.join(' ') || ''; // Formato 4-4-4-4
+        }
+        e.target.value = formattedStr; 
+        
+        // 4. Formateamos los puntos en la tarjeta 3D visual
+        let displayStr = '';
+        if (isAmex) {
+            let padded = val.padEnd(15, '•');
+            displayStr = `${padded.substring(0,4)} ${padded.substring(4,10)} ${padded.substring(10,15)}`;
+            cardNumDisplay.innerText = val.length > 0 ? displayStr : '•••• •••••• •••••';
+        } else {
+            displayStr = val.padEnd(16, '•').match(/.{1,4}/g)?.join(' ') || '•••• •••• •••• ••••';
+            cardNumDisplay.innerText = val.length > 0 ? displayStr : '•••• •••• •••• ••••';
+        }
+
+        // 5. Validamos si ya terminó de escribir
+        if (val.length === maxLength) {
+            vibrate(30);
+            if (isValidLuhn(val)) {
+                cardNumberValidationIcon.innerHTML = '<i class="fa-solid fa-circle-check text-success"></i>';
+                cardNumberInput.classList.remove('input-error');
+                cardNameInput.focus(); // Auto-salto solo si es válida
+            } else {
+                cardNumberValidationIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-danger" title="Tarjeta Inválida"></i>';
+                cardNumberInput.classList.add('input-error'); // Activa la animación CSS Shake
+                vibrate([30, 50, 30]); // Vibración de error
+            }
+        } else {
+            cardNumberValidationIcon.innerHTML = '';
+            cardNumberInput.classList.remove('input-error');
+        }
+    });
+
+    // --- 5. Inputs: Nombre del Titular ---
     cardNameInput.addEventListener('input', (e) => {
-        // Expresión regular para permitir solo letras y espacios
         let cleanName = e.target.value.replace(/[^a-zA-ZñÑáéíóúÁÉÍÓÚ\s]/g, '');
         e.target.value = cleanName;
         
         let upperName = cleanName.toUpperCase() || 'JUAN PÉREZ';
         cardNameDisplay.innerText = upperName;
-
-        // Auto-reducción de fuente si es muy largo
-        if (upperName.length > 20) {
-            cardNameDisplay.style.fontSize = '0.65rem';
-        } else {
-            cardNameDisplay.style.fontSize = '0.85rem';
-        }
+        cardNameDisplay.style.fontSize = upperName.length > 20 ? '0.65rem' : '0.85rem';
     });
 
-    // Auto-salto al terminar nombre (al dar enter o click fuera)
     cardNameInput.addEventListener('keydown', (e) => {
         if(e.key === 'Enter') cardExpiryInput.focus();
     });
 
-    // --- 6. Fecha Única (MM/YY) con Validaciones Lógicas ---
+    // --- 6. Inputs: Fecha Única ---
     cardExpiryInput.addEventListener('input', (e) => {
-        let val = e.target.value.replace(/\D/g, ''); // Solo números
+        let val = e.target.value.replace(/\D/g, ''); 
         
-        // Validación Lógica en tiempo real
         if (val.length >= 2) {
             let month = parseInt(val.substring(0, 2));
-            if (month > 12) val = '12' + val.substring(2); // Adiós mes 89
+            if (month > 12) val = '12' + val.substring(2); 
             if (month === 0) val = '01' + val.substring(2);
-            
-            // Insertar barra automáticamente
+        }
+        
+        if (val.length > 2) {
             val = val.substring(0, 2) + '/' + val.substring(2, 4);
         }
         
         e.target.value = val;
         cardExpiryDisplay.innerText = val || 'MM/YY';
 
-        // Auto-salto
         if (val.length === 5) {
             vibrate(30);
             cardCvvInput.focus();
         }
     });
 
-    // --- 7. CVV: Lógica Dinámica Amex vs Resto ---
+    // --- 7. Inputs: CVV ---
     cardCvvInput.addEventListener('input', (e) => {
         let val = e.target.value.replace(/\D/g, '');
         e.target.value = val;
         let masked = val.replace(/./g, '•');
 
-        if (isAmex) {
-            amexFrontCvv.innerText = val; // Muestra números reales en el frente para Amex
+        if (isAmex && amexFrontCvv) {
+            amexFrontCvv.innerText = val; 
             cardCvvDisplay.innerText = ''; 
         } else {
-            cardCvvDisplay.innerText = masked || '•••'; // Muestra puntos atrás para el resto
+            cardCvvDisplay.innerText = masked || '•••'; 
         }
         
-        if (val.length === cardCvvInput.maxLength) vibrate([30, 30]); // Doble vibración al terminar
+        if (val.length === cardCvvInput.maxLength) vibrate([30, 30]); 
     });
 
     cardCvvInput.addEventListener('focus', () => {
-        // Amex NO se voltea
         if (!isAmex) {
             creditCard.classList.add('is-flipped');
             vibrate(50);
@@ -185,64 +195,93 @@ document.addEventListener('DOMContentLoaded', () => {
         creditCard.classList.remove('is-flipped');
     });
 
-    // --- 8. Parallax 3D y Efecto Holográfico (Glare) ---
+    // --- 8. Parallax 3D ---
     const parallaxWrapper = document.getElementById('parallaxWrapper');
     const parallaxContainer = document.getElementById('parallaxContainer');
     const glareEffect = document.getElementById('glareEffect');
 
-    parallaxContainer.addEventListener('mousemove', (e) => {
-        // Solo aplicar en escritorio
-        if (window.innerWidth < 768) return; 
+    if (parallaxContainer && parallaxWrapper && glareEffect) {
+        parallaxContainer.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 768) return; 
 
-        const rect = parallaxContainer.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        // Calcular rotación (máximo 15 grados)
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -15;
-        const rotateY = ((x - centerX) / centerX) * 15;
-
-        parallaxWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        
-        // Mover destello
-        glareEffect.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-        glareEffect.style.opacity = '1';
-    });
-
-    parallaxContainer.addEventListener('mouseleave', () => {
-        parallaxWrapper.style.transform = `rotateX(0deg) rotateY(0deg)`;
-        glareEffect.style.opacity = '0';
-    });
-
-    // --- 9. Animación del Botón de Pago ---
-    payButton.addEventListener('click', () => {
-        // Validar que no esté vacío (validación súper básica para la demo)
-        if(cardNumberInput.value.length < 15) return alert("Por favor, ingresa una tarjeta válida.");
-
-        // Estado de Carga
-        const originalText = payButton.innerHTML;
-        payButton.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Procesando...';
-        payButton.classList.add('disabled');
-
-        setTimeout(() => {
-            // Estado de Éxito
-            payButton.innerHTML = '<i class="fa-solid fa-check"></i> ¡Pago Exitoso!';
-            payButton.classList.remove('disabled');
-            payButton.classList.add('btn-success-animated');
-            vibrate([100, 50, 100]); // Vibración de éxito
+            const rect = parallaxContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
             
-            // Regresar al estado normal tras 3 segundos
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -15;
+            const rotateY = ((x - centerX) / centerX) * 15;
+
+            parallaxWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            glareEffect.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+            glareEffect.style.opacity = '1';
+        });
+
+        parallaxContainer.addEventListener('mouseleave', () => {
+            parallaxWrapper.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            glareEffect.style.opacity = '0';
+        });
+    }
+
+    // --- 9. Animación de Pago y "Recibo" ---
+    // --- 9. Animación de Pago y "Recibo" ---
+    const checkoutFormContainer = document.getElementById('checkoutFormContainer');
+    const receiptContainer = document.getElementById('receiptContainer');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+    const btnPriceText = document.getElementById('btnPriceText');
+
+    payButton.addEventListener('click', (e) => {
+        e.preventDefault(); 
+
+        let cleanNumber = cardNumberInput.value.replace(/\s/g, '');
+        
+        // Validación antes de enviar
+        if(cleanNumber.length < 15 || !isValidLuhn(cleanNumber)) {
+            cardNumberInput.classList.add('input-error');
+            setTimeout(() => cardNumberInput.classList.remove('input-error'), 400);
+            return;
+        }
+
+        const originalText = payButton.innerHTML;
+        payButton.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Procesando Pago...';
+        payButton.disabled = true;
+
+        // Simulador de API Call
+        setTimeout(() => {
+            payButton.innerHTML = '<i class="fa-solid fa-check"></i> ¡Pago Exitoso!';
+            payButton.classList.add('btn-success-animated');
+            vibrate([100, 50, 100]); 
+            
+            // MUESTRA EL RECIBO DESPUÉS DE 1 SEGUNDO
             setTimeout(() => {
-                payButton.innerHTML = originalText;
-                payButton.classList.remove('btn-success-animated');
-                document.getElementById('paymentForm').reset();
-                cardNumDisplay.innerText = '•••• •••• •••• ••••';
-                cardNameDisplay.innerText = 'JUAN PÉREZ';
-                cardExpiryDisplay.innerText = 'MM/YY';
-                detectCardType(''); // Reset visual
-            }, 3000);
+                // 1. Ocultar formulario
+                checkoutFormContainer.classList.add('d-none');
+                
+                // 2. Llenar datos dinámicos en el recibo
+                document.getElementById('receiptAmount').innerText = btnPriceText ? btnPriceText.innerText.replace('Pagar ', '') : '$1,999.00 MXN';
+                document.getElementById('receiptCard').innerText = '•••• ' + cleanNumber.slice(-4);
+                
+                let today = new Date();
+                document.getElementById('receiptDate').innerText = today.toLocaleDateString();
+
+                // 3. Mostrar el recibo
+                receiptContainer.classList.remove('d-none'); 
+            }, 1000);
+
         }, 2000);
     });
+
+    // --- 10. Botón Descargar PDF ---
+    if(downloadPdfBtn) {
+        downloadPdfBtn.addEventListener('click', () => {
+            // Llenar datos en la sección especial de impresión (printSection)
+            document.getElementById('printAmount').innerText = document.getElementById('receiptAmount').innerText;
+            document.getElementById('printCard').innerText = document.getElementById('receiptCard').innerText;
+            document.getElementById('printName').innerText = cardNameInput.value.toUpperCase() || 'CLIENTE';
+            
+            // Lanzar el cuadro de diálogo de impresión/PDF del navegador
+            window.print(); 
+        });
+    }
 });

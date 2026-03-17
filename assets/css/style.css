@@ -1,3 +1,7 @@
+/* =========================================
+   DEVSQUE PAY - ENTERPRISE CHECKOUT CSS
+   ========================================= */
+
 :root {
     --primary-gold: #bf953f; 
     --gold-gradient: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
@@ -6,125 +10,108 @@
     --glass-blur: blur(25px);
 }
 
-/* Transiciones de Fondo Fluidas */
+/* --- ESTILOS BASE --- */
 body {
-    margin: 0;
+    margin: 0; 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #e0e0e0;
+    color: #e0e0e0; 
     transition: background 1s ease-in-out;
     background-attachment: fixed !important;
 }
 
+main {
+    padding-top: 100px !important; /* Espacio para que el NavBar no tape la tarjeta */
+}
+
+/* --- TEMAS DE FONDO (BODY) --- */
 .bg-theme-default { background: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 100%); }
 .bg-theme-visa { background: radial-gradient(circle at 50% 0%, #1c3b72 0%, #060b19 100%); }
 .bg-theme-mastercard { background: radial-gradient(circle at 50% 0%, #3a1c1c 0%, #0a0202 100%); }
 .bg-theme-amex { background: radial-gradient(circle at 50% 0%, #004d40 0%, #00120f 100%); }
 
+/* --- UTILIDADES --- */
 .text-gold { color: var(--primary-gold); }
 .bg-gold { background: var(--gold-gradient); }
+.tracking-wide { letter-spacing: 0.5px; }
 
-/* Glassmorphism Forms */
-.glass-nav { border-bottom: 1px solid var(--glass-border); }
-.glass-form {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+/* --- NAVBAR PREMIUM --- */
+.custom-glass-nav {
+    background: rgba(10, 10, 10, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(191, 149, 63, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
 }
+.logo-icon { width: 36px; height: 36px; transition: transform 0.3s ease; }
+.brand-hover:hover .logo-icon { transform: rotate(15deg) scale(1.1); }
+.shadow-gold { box-shadow: 0 0 10px rgba(191, 149, 63, 0.4); }
 
-/* --- Floating Labels (El Toque Apple) --- */
+.trust-indicator { cursor: default; transition: color 0.3s ease; }
+.trust-indicator:hover { color: #fff !important; }
+.trust-indicator i { font-size: 1.1rem; filter: drop-shadow(0 0 5px rgba(191, 149, 63, 0.4)); }
+
+.nav-action-icon { color: rgba(255, 255, 255, 0.6); font-size: 1.2rem; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-decoration: none; }
+.nav-action-icon:hover { color: var(--primary-gold); transform: scale(1.15) translateY(-2px); filter: drop-shadow(0 0 8px rgba(191, 149, 63, 0.5)); }
+
+.return-btn { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); transition: all 0.3s ease; }
+.return-btn:hover { background: rgba(191, 149, 63, 0.1); border-color: var(--primary-gold); color: var(--primary-gold) !important; transform: translateX(-3px); }
+
+/* --- SELECTOR DE MONEDA --- */
+.custom-dropdown .btn { background: rgba(0, 0, 0, 0.3); color: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 6px 12px; transition: all 0.3s ease; }
+.custom-dropdown .btn:hover, .custom-dropdown .btn:focus { border-color: var(--primary-gold); box-shadow: 0 0 10px rgba(191, 149, 63, 0.2); }
+.glass-dropdown { background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(191, 149, 63, 0.3); border-radius: 12px; padding: 8px; }
+.glass-dropdown .dropdown-item { color: rgba(255, 255, 255, 0.8); border-radius: 6px; transition: all 0.2s ease; padding: 8px 16px; font-size: 0.9rem; }
+.glass-dropdown .dropdown-item:hover, .glass-dropdown .dropdown-item.active { background: rgba(191, 149, 63, 0.15); color: var(--primary-gold); }
+
+/* --- FORMULARIO Y FLOATING LABELS --- */
+.glass-form { background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
 .floating-group { position: relative; }
-.floating-group .custom-input {
-    background: rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #fff !important;
-    border-radius: 10px;
-    padding: 22px 15px 10px 15px; /* Espacio para el label */
-    height: 58px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-}
-.floating-group label {
-    position: absolute;
-    top: 50%;
-    left: 15px;
-    transform: translateY(-50%);
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 1rem;
-    pointer-events: none;
-    transition: 0.2s ease all;
-}
-/* Magia del flotado: Cuando hay foco o el placeholder NO se muestra */
-.floating-group .custom-input:focus ~ label,
-.floating-group .custom-input:not(:placeholder-shown) ~ label {
-    top: 16px;
-    font-size: 0.75rem;
-    color: var(--primary-gold);
-}
-.floating-group .custom-input:focus {
-    border-color: var(--primary-gold);
-    box-shadow: 0 0 15px rgba(191, 149, 63, 0.2);
-    outline: none;
-}
-
+.floating-group .custom-input { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff !important; border-radius: 10px; padding: 22px 15px 10px 15px; height: 58px; font-size: 1rem; transition: all 0.3s ease; }
+.floating-group label { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: rgba(255, 255, 255, 0.5); font-size: 1rem; pointer-events: none; transition: 0.2s ease all; }
+.floating-group .custom-input:focus ~ label, .floating-group .custom-input:not(:placeholder-shown) ~ label { top: 16px; font-size: 0.75rem; color: var(--primary-gold); }
+.floating-group .custom-input:focus { border-color: var(--primary-gold); box-shadow: 0 0 15px rgba(191, 149, 63, 0.2); outline: none; }
 .validation-icon { position: absolute; right: 15px; top: 18px; font-size: 1.2rem; }
 .cvv-tooltip { position: absolute; right: 15px; top: 22px; color: rgba(255,255,255,0.4); cursor: pointer; }
 
-/* Botón Animado */
-.custom-btn {
-    background: var(--gold-gradient);
-    border: none;
-    border-radius: 10px;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
+/* --- BOTONES DE PAGO --- */
+.custom-btn { background: var(--gold-gradient); border: none; border-radius: 10px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 .custom-btn:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(191, 149, 63, 0.4); }
-.btn-success-animated { background: #2ecc71 !important; color: white !important; transform: scale(1.05); }
+.btn-express { transition: opacity 0.3s; } 
+.btn-express:hover { opacity: 0.8; }
+#payButton span { transition: opacity 0.3s ease; }
 
-/* --- 3D Card & Parallax --- */
+/* --- ANIMACIÓN SHAKE (ERROR) --- */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+}
+.input-error { animation: shake 0.4s ease-in-out; border-color: #ff4d4d !important; box-shadow: 0 0 12px rgba(255, 77, 77, 0.4) !important; }
+
+/* --- 3D CARD & PARALLAX --- */
 .perspective-container { perspective: 1500px; z-index: 10; }
 .parallax-wrapper { transition: transform 0.1s ease-out; transform-style: preserve-3d; width: 380px; height: 240px; }
-
-.credit-card-inner {
-    width: 100%; height: 100%;
-    position: relative;
-    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform-style: preserve-3d;
-}
+.credit-card-inner { width: 100%; height: 100%; position: relative; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; }
 .credit-card-inner.is-flipped { transform: rotateY(180deg); }
-
-.glass-card {
-    position: absolute; width: 100%; height: 100%;
-    backface-visibility: hidden; border-radius: 16px; overflow: hidden;
-    transition: background 0.6s ease, border 0.6s ease;
-}
+.glass-card { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; overflow: hidden; transition: background 0.6s ease, border 0.6s ease; }
 .card-front { transform: rotateY(0deg); }
 .card-back { transform: rotateY(180deg); }
 
-/* Efecto Holográfico (Glare) */
-.glare {
-    position: absolute; top: 0; left: 0; width: 200%; height: 200%;
-    background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.4) 25%, transparent 30%);
-    mix-blend-mode: overlay; opacity: 0; pointer-events: none; z-index: 5;
-    transition: opacity 0.3s ease; transform: translate(-50%, -50%);
-}
-
+/* Elementos de la tarjeta */
+.glare { position: absolute; top: 0; left: 0; width: 200%; height: 200%; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.4) 25%, transparent 30%); mix-blend-mode: overlay; opacity: 0; pointer-events: none; z-index: 5; transition: opacity 0.3s ease; transform: translate(-50%, -50%); }
 .chip { width: 45px; height: 35px; border-radius: 6px; position: relative; z-index: 2;}
 .chip::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70%; height: 70%; border: 1px solid rgba(0,0,0,0.3); border-radius: 3px; }
-
-/* Tipografía Tarjeta */
 .card-text-dynamic { -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold; position: relative; z-index: 2;}
 .tracking-widest { letter-spacing: 3px; font-family: 'Courier New', Courier, monospace; font-size: 1.4rem; }
 .card-label-dynamic { font-size: 0.65rem; letter-spacing: 1px; }
-.name-transition { transition: font-size 0.3s ease; } /* Para auto-ajustar nombres largos */
-
-/* AMEX CVV Frontal */
+.name-transition { transition: font-size 0.3s ease; }
 .amex-cvv-front { position: absolute; right: 25px; top: 60px; font-size: 0.9rem; letter-spacing: 2px; color: #fff; display: none; z-index: 2; }
-
 .stripe { width: 100%; height: 45px; background: #0b0b0b; }
 .bg-white-50 { background: rgba(255,255,255,0.85); }
 
-/* Temas de Tarjeta */
+/* --- TEMAS DE TARJETA --- */
 .theme-default .glass-card { background: linear-gradient(135deg, #2b2b2b, #111111); border: 1px solid rgba(191, 149, 63, 0.4); box-shadow: 0 15px 35px rgba(0,0,0,0.8); }
 .theme-default .card-text-dynamic { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .theme-default .chip { background: var(--gold-gradient); }
@@ -141,8 +128,37 @@ body {
 .theme-amex .card-text-dynamic { background: linear-gradient(90deg, #b2dfdb, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .theme-amex .chip { background: linear-gradient(135deg, #b2dfdb, #fff); }
 
+/* --- MODAL 3D SECURE Y RECIBO --- */
+.glass-modal { background: rgba(20,20,20,0.95); backdrop-filter: blur(20px); border: 1px solid var(--primary-gold); }
+.code-input { letter-spacing: 10px; font-weight: bold; }
+.glass-receipt { background: rgba(10, 10, 10, 0.8); border: 1px dashed rgba(191, 149, 63, 0.5); backdrop-filter: blur(15px); transition: all 0.5s ease; animation: fadeInScale 0.5s forwards; }
+.receipt-details { background: rgba(0,0,0,0.4); border-left: 3px solid var(--primary-gold); }
+
+@keyframes fadeInScale { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+/* --- CHECKMARK ANIMADO (ÉXITO) --- */
+.success-checkmark { width: 80px; height: 80px; margin: 0 auto; }
+.check-icon { width: 80px; height: 80px; position: relative; border-radius: 50%; box-sizing: content-box; border: 4px solid #4CAF50; }
+.check-icon::before { top: 3px; left: -2px; width: 30px; transform-origin: 100% 50%; border-radius: 100px 0 0 100px; }
+.check-icon::after { top: 0; left: 30px; width: 60px; transform-origin: 0 50%; border-radius: 0 100px 100px 0; animation: rotatePlaceholder 4.25s ease-in; }
+.check-icon::before, .check-icon::after { content: ''; height: 100px; position: absolute; background: transparent; transform: rotate(-45deg); }
+.icon-line { height: 5px; background-color: #4CAF50; display: block; border-radius: 2px; position: absolute; z-index: 10; }
+.icon-line.line-tip { top: 46px; left: 14px; width: 25px; transform: rotate(45deg); animation: icon-line-tip 0.75s; }
+.icon-line.line-long { top: 38px; right: 8px; width: 47px; transform: rotate(-45deg); animation: icon-line-long 0.75s; }
+@keyframes icon-line-tip { 0% { width: 0; left: 1px; top: 19px; } 54% { width: 0; left: 1px; top: 19px; } 70% { width: 50px; left: -8px; top: 37px; } 84% { width: 17px; left: 21px; top: 48px; } 100% { width: 25px; left: 14px; top: 46px; } }
+@keyframes icon-line-long { 0% { width: 0; right: 46px; top: 54px; } 65% { width: 0; right: 46px; top: 54px; } 84% { width: 55px; right: 0px; top: 35px; } 100% { width: 47px; right: 8px; top: 38px; } }
+
+/* --- RESPONSIVE --- */
 @media (max-width: 768px) {
     .parallax-wrapper { width: 320px; height: 200px; }
     .tracking-widest { font-size: 1.15rem; }
     .amex-cvv-front { top: 45px; }
+}
+
+/* --- MAGIA DE IMPRESIÓN (PDF) --- */
+.print-only-receipt { display: none; }
+@media print {
+    body { background: white !important; color: black !important; margin: 0; padding: 0; }
+    .hide-on-print, nav { display: none !important; }
+    .print-only-receipt { display: block; padding: 40px; font-family: Arial, sans-serif; }
 }
